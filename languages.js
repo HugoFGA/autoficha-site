@@ -1,5 +1,7 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Gravação silenciosa": ["Gravação silenciosa", "Silent recording", "Grabación silenciosa", "静音录像"],
+  "Vídeo e áudio no aparelho. Disponível na próxima atualização.": ["Vídeo e áudio no dispositivo. Disponível na próxima atualização.", "Video and audio stored on your device. Coming in the next update.", "Vídeo y audio en el dispositivo. Disponible en la próxima actualización.", "视频和音频保存在设备上，将在下一次更新中推出。"],
   "Versão para iOS prevista para março de 2027.": ["Versão para iOS prevista para março de 2027.", "iOS version expected in March 2027.", "Versión para iOS prevista para marzo de 2027.", "iOS 版本预计于 2027 年 3 月推出。"],
   "Notificação de áreas de risco": ["Notificação de áreas de risco", "Risk area notifications", "Aviso de zonas de riesgo", "风险区域提醒"],
   "Previsão de lançamento: fevereiro de 2027": ["Lançamento previsto: fevereiro de 2027", "Expected launch: February 2027", "Lanzamiento previsto: febrero de 2027", "预计于 2027 年 2 月推出"],
