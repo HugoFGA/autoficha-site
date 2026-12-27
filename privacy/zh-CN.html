@@ -8,7 +8,7 @@
 <p>拍照或扫描文档时，您使用 Google Play 服务提供的扫描界面。 AutoFicha 使用 Google ML Kit 来识别图像中的文本并建议信息，可以在保存之前进行检查。文本阅读在设备上进行。 Google 组件还可能收集技术数据，如下所述。</p>
 <h2>购买和 Google 服务</h2>
 <p>专业版通过 Google Play 一次性购买。 Google Play 处理付款并向应用通知购买状态。开发者不会通过应用程序直接请求或接收完整的卡号。</p>
-<p>AutoFicha 使用 Google 组件，包括 ML Kit 和 Google Play Services。谷歌表示，ML Kit 可以收集技术信息，例如设备和应用程序数据、标识符、性能指标、事件和错误，以进行分析和诊断。 Google 服务的处理受 Google 政策的约束：<a href="https://policies.google.com/privacy.有关机器学习套件的信息，请参阅https://developers.google.com/ml-kit/android-data-disclosure">https://policies.google.com/privacy.有关机器学习套件的信息，请参阅https://developers.google.com/ml-kit/android-data-disclosure</a>.</p>
+<p>AutoFicha 使用 Google 组件，包括 ML Kit 和 Google Play Services。谷歌表示，ML Kit 可以收集技术信息，例如设备和应用程序数据、标识符、性能指标、事件和错误，以进行分析和诊断。 Google 服务的处理受 Google 政策的约束：<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.有关机器学习套件的信息，请参阅<a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a>.</p>
 <h2>分享与删除</h2>
 <p>共享证书或文件时，您可以选择应用程序或收件人。进一步的处理取决于所选的服务或收件人。您可以从相应的屏幕删除车辆、记录和附件。卸载会删除本地应用程序数据，但导出的副本、共享文件和系统备份可能会保留在其存储位置。</p>
 <h2>联系方式</h2>
@@ -17,7 +17,7 @@
 <h2>Google Play 试用版</h2>
 <p>为了让您无需购买即可评估 Pro 功能，该应用程序提供试用访问权限。使用时，提供的凭据将通过 HTTPS 连接发送到 Cloudflare 上托管的服务，该服务可以处理 IP 地址等技术连接数据，以提供和保护服务。车辆记录、照片、文件、注释和保险信息不会发送至此服务。 Cloudflare 根据其政策处理数据：<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a>.</p>
 <h2>用于查找加油站的位置信息</h2>
-<p>当您打开新的加油记录且已授予位置权限时，AutoFicha 可读取设备当前位置，以推荐已保存的加油站。保存加油记录时，加油站名称和足够精确的位置信息可能保存在设备上，以便下次到访时识别。互联网搜索是可选的，只有您点击位置图标请求搜索时才会进行：此时，当前坐标会通过 HTTPS 发送至使用 OpenStreetMap 数据的公共 Overpass API 服务，以搜索附近的加油站。该服务可能处理 IP 地址等技术连接数据。您可以在设备设置中撤销位置权限并手动填写加油站。根据设备设置，保存的数据可能包含在 Android 备份中。保存前请检查推荐名称。有关服务及其数据的信息，请参阅<a href="https://wiki.openstreetmap.org/wiki/Overpass_API和https://osmfoundation.org/wiki/Privacy_Policy有关服务及其数据的信息。">https://wiki.openstreetmap.org/wiki/Overpass_API和https://osmfoundation.org/wiki/Privacy_Policy有关服务及其数据的信息。</a></p>
+<p>当您打开新的加油记录且已授予位置权限时，AutoFicha 可读取设备当前位置，以推荐已保存的加油站。保存加油记录时，加油站名称和足够精确的位置信息可能保存在设备上，以便下次到访时识别。互联网搜索是可选的，只有您点击位置图标请求搜索时才会进行：此时，当前坐标会通过 HTTPS 发送至使用 OpenStreetMap 数据的公共 Overpass API 服务，以搜索附近的加油站。该服务可能处理 IP 地址等技术连接数据。您可以在设备设置中撤销位置权限并手动填写加油站。根据设备设置，保存的数据可能包含在 Android 备份中。保存前请检查推荐名称。有关服务及其数据的信息，请参阅<a href="https://wiki.openstreetmap.org/wiki/Overpass_API">https://wiki.openstreetmap.org/wiki/Overpass_API</a>和<a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a>有关服务及其数据的信息。</p>
 <h2>专业司机</h2>
 <p>如果您选择激活读取来自专业司机的通知，AutoFicha 可以在设备上临时处理来自 Uber 司机和 99 Motorista 的通知（其中可能包含个人信息和价值），以识别可能的优惠并显示其指标。这些通知的内容不会发送给开发人员或保存为历史记录。您可以随时在专业驱动程序设置中禁用读取通知的选项。 Android 允许该服务访问所有应用程序的通知； AutoFicha 会忽略来自其他应用程序的通知，而不读取其内容。您还可以在 Android 设置中撤销此访问权限。</p>
 <p>当选择激活专业司机并授权 Android 上的无障碍服务时，AutoFicha 将能够读取 Uber Driver 和 99 Motorista 应用程序屏幕上的可见内容，包括这些屏幕上显示的个人和财务信息，以识别乘车邀约，并根据距离、时间以及显示的评分（如果有）计算指标。屏幕内容会在设备本身上临时处理，不会存储为乘车邀约历史记录，也不会由 AutoFicha 发送给开发人员。该应用程序会在设备上存储所选的设置以及在免费模式下分析的报价数量；这些首选项可以集成Android备份。 AutoFicha 不接受乘车或自动与交通应用程序交互。该功能可以在 AutoFicha 设置中停用，并且可以在 Android 设置中撤销辅助功能权限。</p>
