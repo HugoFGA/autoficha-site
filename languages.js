@@ -1,5 +1,8 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Gravação de segurança": ["Gravação de segurança", "Safety recording", "Grabación de seguridad", "安全录像"],
+  "Incluída": ["Incluída", "Included", "Incluida", "已包含"],
+  "Gravação silenciosa: vídeo e áudio salvos no aparelho, com escolha de câmera e notificação de gravação do Android. Disponível na próxima atualização.": ["Gravação silenciosa: vídeo e áudio guardados no dispositivo, com escolha da câmara e notificação de gravação do Android. Disponível na próxima atualização.", "Silent recording: video and audio saved on the device, with camera selection and an Android recording notification. Available in the next update.", "Grabación silenciosa: vídeo y audio guardados en el dispositivo, con selección de cámara y notificación de grabación de Android. Disponible en la próxima actualización.", "静音录像：视频和音频保存在设备上，可选择摄像头，并显示 Android 录制通知。将在下一次更新中提供。"],
   "Experimente todos os recursos Pro por 30 dias a partir da instalação. Após esse período, aplicam-se os limites gratuitos, salvo para quem possui acesso Pro.": ["Experimente todas as funcionalidades Pro durante 30 dias após a instalação. Depois aplicam-se os limites gratuitos, exceto a quem tenha acesso Pro.", "Try all Pro features for 30 days from installation. After that, free plan limits apply unless you have Pro access.", "Prueba todas las funciones Pro durante 30 días desde la instalación. Después se aplican los límites gratuitos, salvo que tengas acceso Pro.", "安装后 30 天内可体验全部专业版功能。此后，除非拥有专业版权限，否则适用免费版限制。"],
   "Até 10": ["Até 10", "Up to 10", "Hasta 10", "最多 10 条"],
   "Ilimitado": ["Ilimitado", "Unlimited", "Ilimitado", "不限次数"],
