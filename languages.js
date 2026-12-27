@@ -1,0 +1,525 @@
+/* Portuguese (Brazil) is the default; the selected language stays on this device. */
+const translations = {
+  "Recursos": [
+    "Funcionalidades",
+    "Features",
+    "Funciones",
+    "功能"
+  ],
+  "Grátis e Pro": [
+    "Gratuito e Pro",
+    "Free and Pro",
+    "Gratis y Pro",
+    "免费版与专业版"
+  ],
+  "Contato": [
+    "Contacto",
+    "Contact",
+    "Contacto",
+    "联系"
+  ],
+  "Conheça o app": [
+    "Conheça a aplicação",
+    "Discover the app",
+    "Conoce la aplicación",
+    "了解应用"
+  ],
+  "MAIS TRANQUILIDADE NA ESTRADA": [
+    "MAIS TRANQUILIDADE NA ESTRADA",
+    "MORE PEACE OF MIND ON THE ROAD",
+    "MÁS TRANQUILIDAD EN EL CAMINO",
+    "旅途更安心"
+  ],
+  "Seu carro em dia.": [
+    "O seu carro em dia.",
+    "Your car, up to date.",
+    "Tu coche al día.",
+    "爱车时刻保持良好状态。"
+  ],
+  "Sua vida também.": [
+    "A sua vida também.",
+    "Your life, too.",
+    "Y tu vida también.",
+    "生活同样轻松。"
+  ],
+  "Manutenções, documentos e ferramentas para motoristas em um só aplicativo.": [
+    "Manutenções, documentos e ferramentas para condutores numa só aplicação.",
+    "Maintenance, documents and driver tools in one app.",
+    "Mantenimiento, documentos y herramientas para conductores en una sola aplicación.",
+    "在一个应用中管理保养、文件和驾驶工具。"
+  ],
+  "Conheça o AutoFicha": [
+    "Conheça o AutoFicha",
+    "Discover AutoFicha",
+    "Conoce AutoFicha",
+    "了解 AutoFicha"
+  ],
+  "Explorar recursos": [
+    "Explorar funcionalidades",
+    "Explore features",
+    "Explorar funciones",
+    "探索功能"
+  ],
+  "Feito para acompanhar sua rotina no Android": [
+    "Criado para acompanhar a sua rotina no Android",
+    "Made for your daily routine on Android",
+    "Creado para acompañar tu rutina en Android",
+    "专为您的 Android 日常使用而设计"
+  ],
+  "TUDO ORGANIZADO": [
+    "TUDO ORGANIZADO",
+    "EVERYTHING ORGANIZED",
+    "TODO ORGANIZADO",
+    "一切井井有条"
+  ],
+  "Mais tranquilidade": [
+    "Mais tranquilidade",
+    "More peace of mind",
+    "Más tranquilidad",
+    "更加安心"
+  ],
+  "MEU VEÍCULO": [
+    "O MEU VEÍCULO",
+    "MY VEHICLE",
+    "MI VEHÍCULO",
+    "我的车辆"
+  ],
+  "Meu carro": [
+    "O meu carro",
+    "My car",
+    "Mi coche",
+    "我的爱车"
+  ],
+  "Um cuidado de cada vez.": [
+    "Um cuidado de cada vez.",
+    "One task at a time.",
+    "Un cuidado a la vez.",
+    "逐项细心呵护。"
+  ],
+  "ÓLEO QUE USA": [
+    "ÓLEO UTILIZADO",
+    "ENGINE OIL",
+    "ACEITE UTILIZADO",
+    "使用的机油"
+  ],
+  "KM ATUAL": [
+    "QUILOMETRAGEM ATUAL",
+    "CURRENT MILEAGE",
+    "KILOMETRAJE ACTUAL",
+    "当前里程"
+  ],
+  "Registros": [
+    "Registos",
+    "Records",
+    "Registros",
+    "记录"
+  ],
+  "Ver histórico": [
+    "Ver histórico",
+    "View history",
+    "Ver historial",
+    "查看历史"
+  ],
+  "Troca de óleo motor": [
+    "Mudança de óleo do motor",
+    "Engine oil change",
+    "Cambio de aceite del motor",
+    "更换发动机机油"
+  ],
+  "Troca de bateria": [
+    "Substituição da bateria",
+    "Battery replacement",
+    "Cambio de batería",
+    "更换电池"
+  ],
+  "DO SEU JEITO": [
+    "À SUA MANEIRA",
+    "YOUR WAY",
+    "A TU MANERA",
+    "按您的方式"
+  ],
+  "Seu histórico à mão": [
+    "O seu histórico à mão",
+    "Your history at hand",
+    "Tu historial a mano",
+    "历史记录触手可及"
+  ],
+  "Tela ilustrativa": [
+    "Ecrã ilustrativo",
+    "Illustrative screen",
+    "Pantalla ilustrativa",
+    "界面示意图"
+  ],
+  "TUDO EM UM SÓ LUGAR": [
+    "TUDO NUM SÓ LUGAR",
+    "EVERYTHING IN ONE PLACE",
+    "TODO EN UN SOLO LUGAR",
+    "一站式管理"
+  ],
+  "Cuidado com o veículo.": [
+    "Cuide do seu veículo.",
+    "Care for your vehicle.",
+    "Cuida tu vehículo.",
+    "关爱您的爱车。"
+  ],
+  "Mais clareza na direção.": [
+    "Mais clareza ao volante.",
+    "More clarity on the road.",
+    "Más claridad al volante.",
+    "驾驶更有把握。"
+  ],
+  "Registre o que importa e consulte suas informações quando precisar.": [
+    "Registe o que importa e consulte as suas informações quando precisar.",
+    "Record what matters and access your information whenever you need it.",
+    "Registra lo que importa y consulta tu información cuando la necesites.",
+    "记录重要事项，随时查看您的信息。"
+  ],
+  "Motorista Profissional": [
+    "Motorista Profissional",
+    "Professional Driver",
+    "Conductor Profesional",
+    "职业司机"
+  ],
+  "Configure seus critérios e visualize uma faixa com a análise de ofertas de corridas, incluindo ganhos estimados e, quando houver dados, custo de combustível ou energia.": [
+    "Defina os seus critérios e veja uma faixa com a análise de ofertas de viagem, incluindo ganhos estimados e, quando houver dados, custo de combustível ou energia.",
+    "Set your criteria and view a banner analyzing ride offers, including estimated earnings and, when data is available, fuel or energy cost.",
+    "Configura tus criterios y consulta una franja con el análisis de ofertas de viajes, incluidos los ingresos estimados y, cuando haya datos, el costo de combustible o energía.",
+    "设置您的标准，通过浮动提示查看订单分析、预计收入，以及有数据时的燃油或电力成本。"
+  ],
+  "As informações disponíveis e o reconhecimento variam conforme a oferta, o aplicativo e as permissões concedidas. A decisão é sempre do motorista.": [
+    "As informações e o reconhecimento variam consoante a oferta, a aplicação e as permissões concedidas. A decisão cabe sempre ao condutor.",
+    "Available information and recognition vary by offer, app and permissions granted. The driver always makes the decision.",
+    "La información disponible y el reconocimiento varían según la oferta, la aplicación y los permisos concedidos. La decisión siempre es del conductor.",
+    "可用信息和识别效果因订单、应用和授权而异。最终决定始终由司机作出。"
+  ],
+  "Conexão OBDII": [
+    "Ligação OBDII",
+    "OBDII connection",
+    "Conexión OBDII",
+    "OBDII 连接"
+  ],
+  "Conecte um adaptador ELM327 por Bluetooth clássico para consultar sensores compatíveis em tempo real e, quando disponível, sugerir a quilometragem.": [
+    "Ligue um adaptador ELM327 por Bluetooth clássico para consultar sensores compatíveis em tempo real e, quando disponível, sugerir a quilometragem.",
+    "Connect an ELM327 adapter via classic Bluetooth to view compatible sensors in real time and suggest mileage when available.",
+    "Conecta un adaptador ELM327 por Bluetooth clásico para consultar sensores compatibles en tiempo real y sugerir el kilometraje cuando esté disponible.",
+    "通过经典蓝牙连接 ELM327 适配器，实时查看兼容传感器，并在可用时建议里程值。"
+  ],
+  "A leitura depende do veículo e do adaptador. Nem todos fornecem o hodômetro; confira os dados no painel.": [
+    "A leitura depende do veículo e do adaptador. Nem todos disponibilizam o conta-quilómetros; confirme os dados no painel.",
+    "Readings depend on the vehicle and adapter. Not all provide odometer data; check the dashboard.",
+    "La lectura depende del vehículo y del adaptador. No todos proporcionan el odómetro; comprueba los datos en el tablero.",
+    "读取结果取决于车辆和适配器。并非所有设备都提供里程表数据，请核对仪表盘。"
+  ],
+  "Manutenção e documentos": [
+    "Manutenção e documentos",
+    "Maintenance and documents",
+    "Mantenimiento y documentos",
+    "保养与文件"
+  ],
+  "Registre serviços, quilometragem, notas, fotos e documentos da apólice.": [
+    "Registe serviços, quilometragem, notas, fotografias e documentos da apólice.",
+    "Record services, mileage, notes, photos and insurance policy documents.",
+    "Registra servicios, kilometraje, notas, fotos y documentos de la póliza.",
+    "记录维修、里程、备注、照片和保险单文件。"
+  ],
+  "Alertas e prazos": [
+    "Alertas e prazos",
+    "Alerts and deadlines",
+    "Alertas y plazos",
+    "提醒与期限"
+  ],
+  "Na versão Pro, configure lembretes e acompanhe os prazos de manutenção.": [
+    "Na versão Pro, configure lembretes e acompanhe os prazos de manutenção.",
+    "With Pro, set reminders and track maintenance deadlines.",
+    "En la versión Pro, configura recordatorios y sigue los plazos de mantenimiento.",
+    "使用专业版设置提醒并跟踪保养期限。"
+  ],
+  "Combustível e energia": [
+    "Combustível e energia",
+    "Fuel and energy",
+    "Combustible y energía",
+    "燃油与能源"
+  ],
+  "Na versão Pro, acompanhe abastecimentos, recargas e consumo do veículo.": [
+    "Na versão Pro, acompanhe abastecimentos, carregamentos e consumo do veículo.",
+    "With Pro, track refueling, charging and vehicle consumption.",
+    "En la versión Pro, sigue repostajes, recargas y consumo del vehículo.",
+    "使用专业版跟踪加油、充电和车辆能耗。"
+  ],
+  "Relatórios e backup": [
+    "Relatórios e cópias de segurança",
+    "Reports and backup",
+    "Informes y copias de seguridad",
+    "报告与备份"
+  ],
+  "Na versão Pro, gere certificados e compartilhe ou restaure os dados.": [
+    "Na versão Pro, gere certificados e partilhe ou restaure os dados.",
+    "With Pro, create certificates and share or restore data.",
+    "En la versión Pro, genera certificados y comparte o restaura los datos.",
+    "使用专业版生成证明，并分享或恢复数据。"
+  ],
+  "ESCOLHA O SEU RITMO": [
+    "ESCOLHA O SEU RITMO",
+    "CHOOSE YOUR PACE",
+    "ELIGE TU RITMO",
+    "选择适合您的方式"
+  ],
+  "Grátis para começar.": [
+    "Gratuito para começar.",
+    "Free to get started.",
+    "Gratis para empezar.",
+    "免费开始使用。"
+  ],
+  "Pro para ir além.": [
+    "Pro para ir mais longe.",
+    "Go further with Pro.",
+    "Ve más lejos con Pro.",
+    "专业版助您更进一步。"
+  ],
+  "Compare os recursos disponíveis no aplicativo.": [
+    "Compare as funcionalidades disponíveis na aplicação.",
+    "Compare the features available in the app.",
+    "Compara las funciones disponibles en la aplicación.",
+    "比较应用中的可用功能。"
+  ],
+  "Comparação entre AutoFicha gratuito e Pro": [
+    "Comparação entre AutoFicha gratuito e Pro",
+    "Compare AutoFicha Free and Pro",
+    "Comparación de AutoFicha Gratis y Pro",
+    "AutoFicha 免费版与专业版比较"
+  ],
+  "Recurso": [
+    "Funcionalidade",
+    "Feature",
+    "Función",
+    "功能"
+  ],
+  "Gratuito": [
+    "Gratuito",
+    "Free",
+    "Gratis",
+    "免费版"
+  ],
+  "Veículos": [
+    "Veículos",
+    "Vehicles",
+    "Vehículos",
+    "车辆"
+  ],
+  "1 veículo": [
+    "1 veículo",
+    "1 vehicle",
+    "1 vehículo",
+    "1 辆车"
+  ],
+  "Ilimitados": [
+    "Ilimitados",
+    "Unlimited",
+    "Ilimitados",
+    "不限数量"
+  ],
+  "Registros de manutenção": [
+    "Registos de manutenção",
+    "Maintenance records",
+    "Registros de mantenimiento",
+    "保养记录"
+  ],
+  "Até 5": [
+    "Até 5",
+    "Up to 5",
+    "Hasta 5",
+    "最多 5 条"
+  ],
+  "Até 10 ofertas analisadas": [
+    "Até 10 ofertas analisadas",
+    "Up to 10 offers analyzed",
+    "Hasta 10 ofertas analizadas",
+    "最多分析 10 个订单"
+  ],
+  "Sem esse limite": [
+    "Sem esse limite",
+    "No such limit",
+    "Sin ese límite",
+    "无此限制"
+  ],
+  "Incluído*": [
+    "Incluído*",
+    "Included*",
+    "Incluido*",
+    "已包含*"
+  ],
+  "Seguro e anexos": [
+    "Seguro e anexos",
+    "Insurance and attachments",
+    "Seguro y archivos adjuntos",
+    "保险与附件"
+  ],
+  "Incluído": [
+    "Incluído",
+    "Included",
+    "Incluido",
+    "已包含"
+  ],
+  "Alertas, temas e personalização": [
+    "Alertas, temas e personalização",
+    "Alerts, themes and customization",
+    "Alertas, temas y personalización",
+    "提醒、主题与个性化"
+  ],
+  "Certificado e importar/exportar": [
+    "Certificado e importar/exportar",
+    "Certificate and import/export",
+    "Certificado e importar/exportar",
+    "证明与导入／导出"
+  ],
+  "* Requer adaptador Bluetooth clássico compatível; sensores e hodômetro dependem do veículo. A disponibilidade e o preço do Pro são informados na Google Play.": [
+    "* Requer um adaptador Bluetooth clássico compatível; os sensores e o conta-quilómetros dependem do veículo. A disponibilidade e o preço do Pro são indicados no Google Play.",
+    "* Requires a compatible classic Bluetooth adapter; sensors and odometer availability depend on the vehicle. Pro availability and pricing are shown on Google Play.",
+    "* Requiere un adaptador Bluetooth clásico compatible; los sensores y el odómetro dependen del vehículo. La disponibilidad y el precio de Pro se muestran en Google Play.",
+    "* 需要兼容的经典蓝牙适配器；传感器和里程表数据取决于车辆。专业版的可用性及价格以 Google Play 显示为准。"
+  ],
+  "PRONTO PARA COMEÇAR?": [
+    "PRONTO PARA COMEÇAR?",
+    "READY TO GET STARTED?",
+    "¿LISTO PARA EMPEZAR?",
+    "准备好开始了吗？"
+  ],
+  "Um pouco de cuidado hoje.": [
+    "Um pouco de cuidado hoje.",
+    "A little care today.",
+    "Un poco de cuidado hoy.",
+    "今天多一份关爱。"
+  ],
+  "Mais tranquilidade amanhã.": [
+    "Mais tranquilidade amanhã.",
+    "More peace of mind tomorrow.",
+    "Más tranquilidad mañana.",
+    "明天多一份安心。"
+  ],
+  "Conheça o AutoFicha e acompanhe a jornada do seu veículo.": [
+    "Conheça o AutoFicha e acompanhe o percurso do seu veículo.",
+    "Discover AutoFicha and follow your vehicle’s journey.",
+    "Conoce AutoFicha y acompaña el recorrido de tu vehículo.",
+    "了解 AutoFicha，记录爱车的每一程。"
+  ],
+  "Ver na Google Play": [
+    "Ver no Google Play",
+    "View on Google Play",
+    "Ver en Google Play",
+    "在 Google Play 查看"
+  ],
+  "Falar no WhatsApp": [
+    "Contactar pelo WhatsApp",
+    "Chat on WhatsApp",
+    "Hablar por WhatsApp",
+    "通过 WhatsApp 联系"
+  ],
+  "O acesso ao teste fechado depende de convite e disponibilidade na Google Play.": [
+    "O acesso ao teste fechado depende de convite e disponibilidade no Google Play.",
+    "Closed-test access requires an invitation and availability on Google Play.",
+    "El acceso a la prueba cerrada depende de una invitación y de la disponibilidad en Google Play.",
+    "封闭测试的访问需要邀请，且取决于 Google Play 的可用情况。"
+  ],
+  "Manutenção organizada, seu veículo em dia.": [
+    "Manutenção organizada, o seu veículo em dia.",
+    "Organized maintenance, your vehicle up to date.",
+    "Mantenimiento organizado, tu vehículo al día.",
+    "保养井然有序，爱车始终在线。"
+  ],
+  "Privacidade": [
+    "Privacidade",
+    "Privacy",
+    "Privacidad",
+    "隐私"
+  ],
+  "AutoFicha — início": [
+    "AutoFicha — início",
+    "AutoFicha — home",
+    "AutoFicha — inicio",
+    "AutoFicha — 首页"
+  ],
+  "Navegação principal": [
+    "Navegação principal",
+    "Main navigation",
+    "Navegación principal",
+    "主导航"
+  ],
+  "Ilustração da ficha de um veículo no AutoFicha": [
+    "Ilustração da ficha de um veículo no AutoFicha",
+    "Illustration of a vehicle record in AutoFicha",
+    "Ilustración de una ficha de vehículo en AutoFicha",
+    "AutoFicha 车辆档案示意图"
+  ],
+  "Ícone do AutoFicha": [
+    "Ícone do AutoFicha",
+    "AutoFicha icon",
+    "Icono de AutoFicha",
+    "AutoFicha 图标"
+  ],
+  "AutoFicha — Manutenção organizada, seu veículo em dia": [
+    "AutoFicha — Manutenção organizada, o seu veículo em dia",
+    "AutoFicha — Organized maintenance, your vehicle up to date",
+    "AutoFicha — Mantenimiento organizado, tu vehículo al día",
+    "AutoFicha — 有序保养，让爱车保持最佳状态"
+  ],
+  "O AutoFicha ajuda você a organizar manutenções, abastecimentos e documentos do seu veículo em um só lugar.": [
+    "O AutoFicha ajuda-o a organizar manutenções, abastecimentos e documentos do veículo num só lugar.",
+    "AutoFicha helps you organize your vehicle’s maintenance, refueling and documents in one place.",
+    "AutoFicha te ayuda a organizar el mantenimiento, los repostajes y los documentos de tu vehículo en un solo lugar.",
+    "AutoFicha 帮助您在一处管理车辆保养、加油和文件。"
+  ],
+  "AutoFicha — seu carro em dia": [
+    "AutoFicha — o seu carro em dia",
+    "AutoFicha — your car up to date",
+    "AutoFicha — tu coche al día",
+    "AutoFicha — 爱车时刻准备就绪"
+  ]
+};
+const languageIndex = { 'pt-PT': 0, en: 1, es: 2, 'zh-CN': 3 };
+const languageLabels = { 'pt-BR': 'Idioma', 'pt-PT': 'Idioma', en: 'Language', es: 'Idioma', 'zh-CN': '语言' };
+const originals = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+  if (!node.nodeValue.trim() || node.parentElement.closest('script, style, select, #language-label, #year')) continue;
+  originals.push([node, node.nodeValue]);
+}
+const translatedAttributes = [];
+document.querySelectorAll('[aria-label], img[alt]').forEach(element => {
+  const attribute = element.hasAttribute('aria-label') ? 'aria-label' : 'alt';
+  const original = element.getAttribute(attribute);
+  if (Object.prototype.hasOwnProperty.call(translations, original)) translatedAttributes.push([element, attribute, original]);
+});
+const originalTitle = document.title;
+const metaDescription = document.querySelector('meta[name="description"]');
+const originalDescription = metaDescription.content;
+const ogTitle = document.querySelector('meta[property="og:title"]');
+const ogDescription = document.querySelector('meta[property="og:description"]');
+const originalOgTitle = ogTitle.content;
+const originalOgDescription = ogDescription.content;
+const selector = document.getElementById('language');
+function translated(text, language) {
+  const index = languageIndex[language];
+  return index === undefined || !Object.prototype.hasOwnProperty.call(translations, text) ? text : translations[text][index];
+}
+function setLanguage(language) {
+  if (!Object.prototype.hasOwnProperty.call(languageLabels, language)) language = 'pt-BR';
+  originals.forEach(([node, original]) => {
+    const trimmed = original.trim();
+    node.nodeValue = original.replace(trimmed, translated(trimmed, language));
+  });
+  translatedAttributes.forEach(([element, attribute, original]) => element.setAttribute(attribute, translated(original, language)));
+  document.documentElement.lang = language;
+  document.getElementById('language-label').textContent = languageLabels[language];
+  document.title = translated(originalTitle, language);
+  metaDescription.content = translated(originalDescription, language);
+  ogTitle.content = translated(originalOgTitle, language);
+  ogDescription.content = translated(originalOgDescription, language);
+  selector.value = language;
+  try { localStorage.setItem('autoficha-website-language', language); } catch (_) { /* Browsing still works without storage. */ }
+}
+selector.addEventListener('change', () => setLanguage(selector.value));
+document.getElementById('year').textContent = new Date().getFullYear();
+let savedLanguage = 'pt-BR';
+try { savedLanguage = localStorage.getItem('autoficha-website-language') || savedLanguage; } catch (_) { /* Default stays Brazilian Portuguese. */ }
+setLanguage(savedLanguage);
