@@ -1,5 +1,6 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Versão para iOS prevista para março de 2027.": ["Versão para iOS prevista para março de 2027.", "iOS version expected in March 2027.", "Versión para iOS prevista para marzo de 2027.", "iOS 版本预计于 2027 年 3 月推出。"],
   "Notificação de áreas de risco": ["Notificação de áreas de risco", "Risk area notifications", "Aviso de zonas de riesgo", "风险区域提醒"],
   "Previsão de lançamento: fevereiro de 2027": ["Lançamento previsto: fevereiro de 2027", "Expected launch: February 2027", "Lanzamiento previsto: febrero de 2027", "预计于 2027 年 2 月推出"],
   "Gravação de segurança": ["Gravação de segurança", "Safety recording", "Grabación de seguridad", "安全录像"],
