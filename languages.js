@@ -1,5 +1,7 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Notificação de áreas de risco": ["Notificação de áreas de risco", "Risk area notifications", "Aviso de zonas de riesgo", "风险区域提醒"],
+  "Previsão de lançamento: fevereiro de 2027": ["Lançamento previsto: fevereiro de 2027", "Expected launch: February 2027", "Lanzamiento previsto: febrero de 2027", "预计于 2027 年 2 月推出"],
   "Gravação de segurança": ["Gravação de segurança", "Safety recording", "Grabación de seguridad", "安全录像"],
   "Incluída": ["Incluída", "Included", "Incluida", "已包含"],
   "Gravação silenciosa: vídeo e áudio salvos no aparelho, com escolha de câmera e notificação de gravação do Android. Disponível na próxima atualização.": ["Gravação silenciosa: vídeo e áudio guardados no dispositivo, com escolha da câmara e notificação de gravação do Android. Disponível na próxima atualização.", "Silent recording: video and audio saved on the device, with camera selection and an Android recording notification. Available in the next update.", "Grabación silenciosa: vídeo y audio guardados en el dispositivo, con selección de cámara y notificación de grabación de Android. Disponible en la próxima actualización.", "静音录像：视频和音频保存在设备上，可选择摄像头，并显示 Android 录制通知。将在下一次更新中提供。"],
