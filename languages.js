@@ -1,5 +1,15 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Experimente todos os recursos Pro por 30 dias a partir da instalação. Após esse período, aplicam-se os limites gratuitos, salvo para quem possui acesso Pro.": ["Experimente todas as funcionalidades Pro durante 30 dias após a instalação. Depois aplicam-se os limites gratuitos, exceto a quem tenha acesso Pro.", "Try all Pro features for 30 days from installation. After that, free plan limits apply unless you have Pro access.", "Prueba todas las funciones Pro durante 30 días desde la instalación. Después se aplican los límites gratuitos, salvo que tengas acceso Pro.", "安装后 30 天内可体验全部专业版功能。此后，除非拥有专业版权限，否则适用免费版限制。"],
+  "Até 10": ["Até 10", "Up to 10", "Hasta 10", "最多 10 条"],
+  "Ilimitado": ["Ilimitado", "Unlimited", "Ilimitado", "不限次数"],
+  "Suporte": ["Apoio", "Support", "Soporte", "支持"],
+  "Incluso": ["Incluído", "Included", "Incluido", "已包含"],
+  "Suporte em até 2 horas": ["Apoio em até 2 horas", "Support within 2 hours", "Soporte en un plazo de hasta 2 horas", "2 小时内提供支持"],
+  "Pro: R$ 9,90 por mês no Brasil, com renovação automática. O preço e a disponibilidade em outros países aparecem na Google Play.": ["Pro: R$ 9,90 por mês no Brasil, com renovação automática. O preço e a disponibilidade noutros países são apresentados no Google Play.", "Pro: R$9.90 per month in Brazil, automatically renewed. Prices and availability in other countries are shown on Google Play.", "Pro: R$ 9,90 al mes en Brasil, con renovación automática. El precio y la disponibilidad en otros países se muestran en Google Play.", "专业版：巴西每月 R$ 9.90，自动续订。其他国家的价格和供应情况以 Google Play 为准。"],
+  "Os recursos e valores desta tabela correspondem à próxima atualização do aplicativo.": ["As funcionalidades e os preços desta tabela correspondem à próxima atualização da aplicação.", "The features and prices in this table apply to the next app update.", "Las funciones y precios de esta tabla corresponden a la próxima actualización de la aplicación.", "此表中的功能和价格适用于下一次应用更新。"],
+  "* Requer adaptador Bluetooth clássico compatível; sensores e hodômetro dependem do veículo.": ["* Requer adaptador Bluetooth clássico compatível; os sensores e o conta-quilómetros dependem do veículo.", "* Requires a compatible classic Bluetooth adapter; sensors and odometer availability depend on the vehicle.", "* Requiere un adaptador Bluetooth clásico compatible; los sensores y el odómetro dependen del vehículo.", "* 需要兼容的经典蓝牙适配器；传感器和里程表数据取决于车辆。"],
+
   "TUDO EM UM ÚNICO APLICATIVO": ["TUDO NUMA ÚNICA APLICAÇÃO", "EVERYTHING IN ONE APP", "TODO EN UNA SOLA APLICACIÓN", "一款应用，全面搞定"],
   "Seu copiloto para a estrada.": ["O seu copiloto para a estrada.", "Your co-pilot on the road.", "Tu copiloto en la carretera.", "您的出行副驾驶。"],
   "Cuide do veículo e avalie corridas com mais clareza, em um único aplicativo.": ["Cuide do veículo e avalie viagens com mais clareza, numa única aplicação.", "Care for your vehicle and evaluate ride offers with confidence, all in one app.", "Cuida tu vehículo y evalúa viajes con más claridad, en una sola aplicación.", "在一款应用中管理车辆并清晰评估行程。"],
