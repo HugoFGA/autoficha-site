@@ -1,5 +1,6 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Apoiar o AutoFicha": ["Apoiar o AutoFicha", "Support AutoFicha", "Apoyar AutoFicha", "支持 AutoFicha"],
   "Recursos": [
     "Funcionalidades",
     "Features",

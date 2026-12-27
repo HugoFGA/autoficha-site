@@ -6,3 +6,5 @@
 
 /* Seleção de idioma, acessível por teclado e em telas pequenas. */
 .language-picker{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd8ce;border-radius:100px;padding:7px 9px;background:#fff;flex-shrink:0}.language-picker select{font:600 13px 'DM Sans',sans-serif;color:#14342e;border:0;background:transparent;max-width:158px;cursor:pointer}.language-picker select:focus-visible{outline:3px solid #82ae43;outline-offset:3px}@media(max-width:800px){.nav{gap:14px}.language-picker{margin-left:auto}.nav-cta{margin-left:0}}@media(max-width:550px){.nav-cta{display:none}.language-picker select{max-width:165px}.nav{gap:8px}}
+
+.button-coffee{background:#ffdd00;color:#173c32;gap:8px}.button-coffee:hover{background:#ffe85a}
