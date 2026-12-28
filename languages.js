@@ -1,5 +1,9 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Seu carro custa menos quando você tem": ["O seu carro custa menos quando tem", "Your car costs less when you have", "Tu coche cuesta menos cuando tienes", "掌握爱车，"],
+  "controle.": ["controlo.", "control.", "el control.", "省下更多。"],
+  "DEMONSTRAÇÃO INTERATIVA": ["DEMONSTRAÇÃO INTERATIVA", "INTERACTIVE DEMO", "DEMOSTRACIÓN INTERACTIVA", "互动演示"],
+  "Toque para experimentar • dados de demonstração": ["Toque para experimentar • dados de demonstração", "Tap to try • demo data", "Toca para probar • datos de demostración", "点击体验 • 模拟数据"],
   "Gravação silenciosa": ["Gravação silenciosa", "Silent recording", "Grabación silenciosa", "静音录像"],
   "Vídeo e áudio no aparelho. Disponível na próxima atualização.": ["Vídeo e áudio no dispositivo. Disponível na próxima atualização.", "Video and audio stored on your device. Coming in the next update.", "Vídeo y audio en el dispositivo. Disponible en la próxima actualización.", "视频和音频保存在设备上，将在下一次更新中推出。"],
   "Versão para iOS prevista para março de 2027.": ["Versão para iOS prevista para março de 2027.", "iOS version expected in March 2027.", "Versión para iOS prevista para marzo de 2027.", "iOS 版本预计于 2027 年 3 月推出。"],
