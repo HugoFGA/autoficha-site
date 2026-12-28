@@ -1,5 +1,10 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Motorista Profissional (Copiloto / Cálculo de ganhos / Semáforo)": ["Motorista Profissional (Copiloto / Cálculo de ganhos / Semáforo)", "Professional Driver (Co-pilot / Earnings / Traffic light)", "Conductor Profesional (Copiloto / Cálculo de ganancias / Semáforo)", "专业司机（副驾驶 / 收益计算 / 红绿灯）"],
+  "Grátis por 30 dias": ["Grátis durante 30 dias", "Free for 30 days", "Gratis durante 30 días", "免费试用 30 天"],
+  "Vídeo e áudio no aparelho, com notificação do Android.": ["Vídeo e áudio no dispositivo, com notificação do Android.", "Video and audio on the device, with an Android notification.", "Vídeo y audio en el dispositivo, con notificación de Android.", "视频和音频保存在设备上，Android 会显示通知。"],
+  "Gravação silenciosa: vídeo e áudio salvos no aparelho, com escolha de câmera e notificação de gravação do Android.": ["Gravação silenciosa: vídeo e áudio guardados no dispositivo, com escolha da câmara e notificação de gravação do Android.", "Silent recording: video and audio saved on the device, with camera selection and an Android recording notification.", "Grabación silenciosa: vídeo y audio guardados en el dispositivo, con selección de cámara y notificación de grabación de Android.", "静音录像：视频和音频保存在设备上，可选择摄像头，并显示 Android 录制通知。"],
+  "O novo limite de 30 dias para Motorista Profissional e gravação passa a valer após a atualização do aplicativo.": ["O novo limite de 30 dias para Motorista Profissional e gravação entra em vigor após a atualização da aplicação.", "The new 30-day limit for Professional Driver and recording takes effect after the app update.", "El nuevo límite de 30 días para Conductor Profesional y grabación entra en vigor tras actualizar la aplicación.", "专业司机及录像功能的新 30 天限制将在应用更新后生效。"],
   "Seu carro custa menos quando você tem": ["O seu carro custa menos quando tem", "Your car costs less when you have", "Tu coche cuesta menos cuando tienes", "掌握爱车，"],
   "controle.": ["controlo.", "control.", "el control.", "省下更多。"],
   "DEMONSTRAÇÃO INTERATIVA": ["DEMONSTRAÇÃO INTERATIVA", "INTERACTIVE DEMO", "DEMOSTRACIÓN INTERACTIVA", "互动演示"],
@@ -566,6 +571,8 @@ function setLanguage(language) {
   ogTitle.content = translated(originalOgTitle, language);
   ogDescription.content = translated(originalOgDescription, language);
   selector.value = language;
+  const privacyLink = document.querySelector('a[href^="privacy/"]');
+  if (privacyLink) privacyLink.setAttribute('href', 'privacy/' + language + '.html');
   try { localStorage.setItem('autoficha-website-language', language); } catch (_) { /* Browsing still works without storage. */ }
 }
 selector.addEventListener('change', () => setLanguage(selector.value));
