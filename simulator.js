@@ -298,7 +298,7 @@
     'zh-CN':['副本仅保存在本页面。导入会恢复副本中的车辆。','专业版试用：30 天','有序保养，车况常新。','返回车辆','配件和服务','撤销']
   };
   const hint=n=>(hints[language]||hints['pt-BR'])[n];
-  const text = value => native[language]?.[value] || tr(value);
+  const text = value => native[language]?.[value] || summaryTexts[language]?.[value] || tr(value);
   const L = value => esc(text(value));
   const types = ['Troca de óleo motor','Troca de fluido de freio','Troca de líquido de arrefecimento','Troca de bateria','Troca de pneus','Outros'];
   const toggles = {
@@ -339,6 +339,77 @@
       ${prefs.compact?'':`<strong>${date(r.date)} · ${mileage(r.km)}</strong>${r.notes?`<small>${esc(r.notes)}</small>`:''}`}
       ${r.interval?`<small class="${next<=car.km?'af-due':''}">${L('Próxima manutenção')} · ${prefs.simple?mileage(next):mileage(next)+' ('+mileage(next-car.km)+')'}</small>`:''}</button>`;
   }
+  const summaryFields = ["Última troca de óleo", "KM da troca de óleo", "Especificação do óleo", "Filtro de óleo trocado", "KM atual", "Próxima troca de óleo", "Última troca do fluido de freio", "KM da troca de fluido de freio", "Especificação do fluido de freio", "Pastilhas trocadas", "Próxima troca do fluido de freio", "Última troca do arrefecimento", "KM da troca do arrefecimento", "Líquido de arrefecimento usado", "Próxima troca do arrefecimento", "Última troca de bateria", "KM da troca de bateria", "Marca da bateria", "Amperagem da bateria", "Próxima troca da bateria", "Última calibragem", "Próxima calibragem", "Último abastecimento ou recarga", "Consumo", "Custo do último abastecimento ou recarga", "Combustível ou energia", "Seguradora", "Apólice", "Término do seguro", "Telefone do seguro", "WhatsApp do seguro", "Data da troca de pneus", "Pneus trocados", "Valor da troca de pneus", "Próxima troca de pneus", "Pressão dianteira", "Pressão traseira"];
+  const summaryTexts = {"en": {"KM atual": "Current mileage", "Não": "No", "Próxima": "Next", "Seguro": "Insurance", "Seguradora": "Insurance company", "Combustível": "Fuel", "Filtro de óleo trocado": "Oil filter replaced", "Itens do Card Único": "Single card items", "Fluido de freio": "Brake fluid", "Líquido de arrefecimento": "Coolant", "Bateria": "Battery", "Calibragem dos pneus": "Tire pressure", "Última calibragem": "Last pressure check", "Próxima calibragem": "Next pressure check", "Registrar": "Record", "Última troca": "Last service", "Trocou filtro": "Filter replaced", "Próxima troca": "Next service", "Trocou pastilhas": "Brake pads replaced", "Fluido utilizado": "Fluid used", "Marca": "Brand", "Último abastecimento": "Last refueling", "Última recarga": "Last charge", "Consumo": "Efficiency", "Energia elétrica": "Electric energy", "Empresa": "Insurer", "Término": "Expiry", "Marca da bateria": "Battery brand", "Amperagem da bateria": "Battery rating", "Ative o Card Único para escolher os itens.": "Enable Single card to choose items.", "Próxima troca da bateria": "Next battery replacement", "Especificação": "Specification", "Especificação do óleo": "Oil specification", "Especificação do fluido de freio": "Brake fluid specification", "Custo do último abastecimento ou recarga": "Last refueling or charging cost", "Custo": "Cost", "Última": "Last", "Óleo Motor": "Engine oil", "Dianteiros": "Front", "Traseiros": "Rear", "Pressão dianteira": "Front tire pressure", "Pressão traseira": "Rear tire pressure"}, "es": {"KM atual": "Kilometraje actual", "Não": "No", "Próxima": "Próxima", "Seguro": "Seguro", "Seguradora": "Aseguradora", "Combustível": "Combustible", "Filtro de óleo trocado": "Filtro de aceite cambiado", "Itens do Card Único": "Elementos de tarjeta única", "Fluido de freio": "Líquido de frenos", "Líquido de arrefecimento": "Líquido refrigerante", "Bateria": "Batería", "Calibragem dos pneus": "Presión de neumáticos", "Última calibragem": "Última revisión", "Próxima calibragem": "Próxima revisión", "Registrar": "Registrar", "Última troca": "Último cambio", "Trocou filtro": "Filtro cambiado", "Próxima troca": "Próximo cambio", "Trocou pastilhas": "Pastillas cambiadas", "Fluido utilizado": "Líquido utilizado", "Marca": "Marca", "Último abastecimento": "Último repostaje", "Última recarga": "Última recarga", "Consumo": "Consumo", "Energia elétrica": "Energía eléctrica", "Empresa": "Aseguradora", "Término": "Vencimiento", "Marca da bateria": "Marca de la batería", "Amperagem da bateria": "Amperaje de la batería", "Ative o Card Único para escolher os itens.": "Active Tarjeta única para elegir elementos.", "Próxima troca da bateria": "Próximo cambio de batería", "Especificação": "Especificación", "Especificação do óleo": "Especificación del aceite", "Especificação do fluido de freio": "Especificación del líquido de frenos", "Custo do último abastecimento ou recarga": "Costo del último repostaje o recarga", "Custo": "Costo", "Última": "Última", "Óleo Motor": "Aceite del motor", "Dianteiros": "Delanteros", "Traseiros": "Traseros", "Pressão dianteira": "Presión delantera", "Pressão traseira": "Presión trasera"}, "zh-CN": {"KM atual": "当前里程数", "Não": "否", "Próxima": "下次", "Seguro": "保险", "Seguradora": "保险公司", "Combustível": "燃油", "Filtro de óleo trocado": "已更换机油滤清器", "Itens do Card Único": "单一卡片项目", "Fluido de freio": "刹车油", "Líquido de arrefecimento": "冷却液", "Bateria": "电池", "Calibragem dos pneus": "轮胎气压", "Última calibragem": "上次检查", "Próxima calibragem": "下次检查", "Registrar": "记录", "Última troca": "上次更换", "Trocou filtro": "更换滤芯", "Próxima troca": "下次更换", "Trocou pastilhas": "更换刹车片", "Fluido utilizado": "使用的液体", "Marca": "品牌", "Último abastecimento": "上次加油", "Última recarga": "上次充电", "Consumo": "能耗", "Energia elétrica": "电能", "Empresa": "保险公司", "Término": "到期日", "Marca da bateria": "电池品牌", "Amperagem da bateria": "电池容量", "Ative o Card Único para escolher os itens.": "启用单一卡片以选择项目。", "Próxima troca da bateria": "下次更换电池", "Especificação": "规格", "Especificação do óleo": "机油规格", "Especificação do fluido de freio": "刹车油规格", "Custo do último abastecimento ou recarga": "上次加油或充电费用", "Custo": "费用", "Última": "上次", "Óleo Motor": "发动机机油", "Dianteiros": "前轮", "Traseiros": "后轮", "Pressão dianteira": "前轮气压", "Pressão traseira": "后轮气压"}, "pt-PT": {"Registrar": "Registar", "KM atual": "Quilometragem atual", "Óleo Motor": "Óleo Motor", "Fluido de freio": "Líquido dos travões", "Líquido de arrefecimento": "Líquido de refrigeração", "Trocou filtro": "Filtro substituído", "Pneus & Calibragem": "Pneus e pressão", "Calibragem dos pneus": "Pressão dos pneus", "Última troca": "Última mudança", "Próxima troca": "Próxima mudança", "Próxima": "Próxima", "Última": "Última", "Especificação": "Especificação", "Pneus trocados": "Pneus substituídos", "Combustível": "Combustível", "Seguro": "Seguro", "Seguradora": "Seguradora", "Adicionar anexo": "Adicionar anexo", "Dianteiros": "Dianteiros", "Traseiros": "Traseiros", "Pressão dianteira": "Pressão dianteira", "Pressão traseira": "Pressão traseira"}};
+  const caption = s => esc(summaryTexts[language]?.[s] || text(s));
+  const enabled = i => prefs.summary?.[i] !== false;
+  const today = () => new Date().toLocaleDateString('sv-SE');
+  const latest = i => car.records.reduce((best,r,n)=>r.type===i && (best<0||r.date>=car.records[best].date)?n:best,-1);
+  const extraFields = [
+    [['filter','Trocou filtro','check']],
+    [['fluid','Especificação do fluido de freio'],['pads','Trocou pastilhas','check']],
+    [['fluid','Líquido de arrefecimento usado']],
+    [['brand','Marca da bateria'],['amps','Amperagem da bateria','number']],
+    [['count','Pneus trocados','number'],['price','Valor da troca de pneus','number']]
+  ];
+  const extrasFor = (r,i) => (extraFields[i]||[]).map(([k,title,kind])=>kind==='check'
+    ? `<label class="af-row">${caption(title)}<input type="checkbox" name="${k}" ${r[k]?'checked':''}></label>`
+    : field(k,summaryTexts[language]?.[title]||title,r[k]||'',kind||'text','')).join('');
+  const pressure = n => n ? fmt(prefs.pressure==='bar'?n/14.5038:n)+' '+prefs.pressure : '';
+  const docs=new WeakMap();
+  let docGroup=0;
+  function unified(){
+    const f=car.fills.at(-1), energy=f?.unit==='kWh';
+    const names=['Óleo Motor','Fluido de freio','Líquido de arrefecimento','Bateria','Pneus & Calibragem',energy?'Energia':'Combustível','Seguro'];
+    const day=d=>d?date(d):'—';
+    const nextDate=car.calibration?new Date(car.calibration+'T12:00:00') : null;
+    if(nextDate)nextDate.setDate(nextDate.getDate()+7);
+    const upcoming=day(nextDate?.toLocaleDateString('sv-SE'));
+    const prev=car.fills.slice(0,-1).reverse().find(v=>v.unit===f.unit&&v.km<f.km);
+    const usage=prev?amount((f.km-prev.km)/(unit()==='mi'?1.609344:1)/f.qty)+' '+unit()+'/'+f.unit:'—';
+    const yes=v=>v==null?'—':caption(v?'Sim':'Não');
+    return '<div class="uc">'+names.map((name,i)=>{
+      const ids=[[0,6],[6,11],[11,15],[15,20],[20,22],[22,26],[26,31]][i];
+      if(!summaryFields.some((_,j)=>enabled(j)&&((j>=ids[0]&&j<ids[1])||(i===4&&j>=31))))return '';
+      const open=!!car.open?.[i], r=car.records[latest(i)]||{};
+      const target=r.interval?mileage(r.km+r.interval):'—';
+      const spec=i===0&&enabled(2)?car.oil:i===1&&enabled(8)?r.fluid:'';
+      const summary=enabled([5,10,14,19,21,23,28][i])?caption(i===5?'Consumo':i===6?'Término':'Próxima')+': '+(i===4?upcoming:i===5?usage:i===6?day(car.end):target):'';
+      const attr=`data-index="${i}"`;
+      const action=i===5?'fuel':i===6?'insurance':'service';
+      const pair=(...cells)=>{
+        const visible=cells.filter(([k])=>enabled(k));
+        if(!visible.length)return '';
+        return '<div class="uc-line">'+visible.map(([k,label,value,to=action])=>{
+          const content=caption(label)+': '+(value||'—');
+          return to?`<button data-go="${to}" ${attr}>${content}</button>`:`<span>${content}</span>`;
+        }).join('')+'</div>';
+      };
+      const reg=(to,desc)=>`<button class="uc-reg" data-go="${to}" ${attr} aria-label="${caption('Registrar')} — ${caption(desc)}">${caption('Registrar')}</button>`;
+      let details='';
+      if(i<4){
+        details=pair([ids[0],'Última troca',day(r.date)],[ids[1]-1,'Próxima troca',target]);
+        if(i===0)details+=pair([2,'Especificação',esc(car.oil),'oil'],[3,'Trocou filtro',yes(r.filter)])+pair([4,'KM atual',car.km?mileage(car.km):'','km']);
+        if(i===1)details+=pair([8,'Especificação',esc(r.fluid||'')],[9,'Trocou pastilhas',yes(r.pads)]);
+        if(i===2)details+=pair([13,'Fluido utilizado',esc(r.fluid||'')]);
+        if(i===3)details+=pair([17,'Marca',esc(r.brand||'')],[18,'Amperagem',r.amps]);
+      }else if(i===4){
+        details=pair([31,'Troca',day(r.date)],[32,'Pneus trocados',r.count])+pair([33,'Valor',r.price?'R$ '+amount(r.price):''],[34,'Próxima troca',target]);
+      }else if(i===5){
+        details=pair([22,energy?'Última recarga':'Último abastecimento',day(f?.date)],[23,'Consumo',usage])+pair([24,'Custo',f?'R$ '+amount(f.cost):''],[25,energy?'Tipo':'Combustível',energy?caption('Energia elétrica'):esc(f?.kind||'')]);
+      }else{
+        details=pair([26,'Empresa',esc(car.insurance)],[27,'Apólice',esc(car.policy||'')])+pair([28,'Término',day(car.end)],[29,'Telefone',esc(car.phone||'')])+pair([30,'WhatsApp',esc(car.whatsapp||'')]);
+      }
+      details+='<div class="uc-register">'+reg(i<5?'new':action,types[i]&&i<5?types[i]:name)+'</div>';
+      if(i===4){
+        details+=pair([35,'Dianteiros',pressure(car.front),'pressure'],[36,'Traseiros',pressure(car.rear),'pressure']);
+        if(enabled(20)||enabled(21))details+='<div class="uc-cal">'+pair([20,'Última',day(car.calibration),null],[21,'Próxima',upcoming,null])+reg('calibrate','Calibragem dos pneus')+'</div>';
+      }
+      return `<section><div class="uc-head"><button data-go="expand" ${attr} aria-expanded="${open}"><b>${caption(name)}${!open&&spec?' · '+esc(spec):''}</b><span>${summary}</span></button>
+        <button class="uc-clip" data-go="clip" ${attr} aria-label="${caption('Adicionar anexo')} — ${caption(name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5,6.5L8.91,14.09a2,2 0,0 0,2.83 2.83l7.07,-7.07a4,4 0,0 0,-5.66 -5.66l-7.78,7.78a6,6 0,0 0,8.49 8.49l6.36,-6.36 -1.41,-1.41 -6.36,6.36a4,4 0,0 1,-5.66 -5.66l7.78,-7.78a2,2 0,0 1,2.83 2.83l-7.07,7.07z"/></svg></button></div>
+        ${open?details:''}</section>`;
+    }).join('')+'</div>';
+  }
   function home(){
     const active=cars.indexOf(car);
     const tabs=cars.map((v,i)=>`<button data-go="car" data-index="${i}" aria-pressed="${i===active}">${esc(v.name)}</button>`).join('');
@@ -346,12 +417,9 @@
     const ins=tile('insurance','Seguro',esc(car.insurance)||L('Cadastrar'));
     const last=car.fills.at(-1);
     const fuel=tile('fuel','Combustível',last?fmt(last.qty)+' '+last.unit+' · R$ '+amount(last.cost):L('Adicionar'));
-    const lastOil=car.records.filter(r=>r.type===0&&r.interval).at(-1);
-    const basic=prefs.single?`<div class="af-unified">${btn('single','Card Único') }
-      ${prefs.oil?oil:''}${prefs.distance?km:''}${prefs.next&&lastOil?tile('records','Próxima troca de óleo',mileage(lastOil.km+lastOil.interval)):''}
-      </div>`:`<div class="af-pair">${oil}${km}</div>`;
+    const basic=prefs.single?unified():`<div class="af-pair">${oil}${km}</div>${prefs.insurance?ins:''}${prefs.fuel?fuel:''}`;
     return `<div class="af-tabs"><div>${tabs}</div><button class="af-next" data-go="nextCar" aria-label="${L('Escolha um veículo')}">›</button>${btn('add','Adicionar','af-add')}</div>
-      ${basic}${prefs.insurance?ins:''}${prefs.fuel?fuel:''}
+      ${basic}
       ${prefs.driver?btn('ride','Simulação de corrida','af-add'):''}${prefs.obd?btn('sensors','Sensores OBDII'):''}
       ${car.records.length?`<div class="af-label">${L('Registros')} · ${car.records.length}</div>${records()}`:''}`;
   }
@@ -369,7 +437,7 @@
   const labels={menu:'Configurações',language:'Idioma',profile:'Perfil e preferências',alerts:'Alertas e prazos',
     add:'Adicionar veículo',oil:'Óleo que usa',km:'KM atual',insurance:'Seguro',fuel:'Abastecimento',
     choose:'Novo Registro',edit:'Editar',driver:'Motorista Profissional',ride:'Simulação de corrida',
-    single:'Card Único',obd:'OBDII',sensors:'Sensores OBDII',about:'Sobre o AutoFicha',
+    single:'Itens do Card Único',pressure:'Calibragem dos pneus',clip:'Adicionar anexo',obd:'OBDII',sensors:'Sensores OBDII',about:'Sobre o AutoFicha',
     certificate:'Gerar certificado',transfer:'Importar / Exportar',records:'Registros',security:'Gravação de segurança'};
   const metrics=[['low','high','Ganhos por km'],['hourLow','hourHigh','Ganhos por hora'],['ratingLow','ratingHigh','Nota do passageiro']];
   function view(){
@@ -379,18 +447,20 @@
       case 'language': return Object.entries({'pt-BR':'Português (Brasil)','pt-PT':'Português (Portugal)',en:'English',es:'Español','zh-CN':'简体中文'}).map(([id,name])=>btn('locale',name,'af-row',`data-id="${id}"`)).join('');
       case 'profile':return form(field('name','Nome',prefs.name,'text','')+choice('pressure','Pressão dos pneus',['PSI','bar'])+choice('unit','Distância',['km','mi'])+choice('clock','Formato de hora',['12 horas','24 horas'])+choice('format','Formato da data',['DD/MM/AAAA','MM/DD/AAAA']))+btn('alerts','Alertas e prazos');
       case 'alerts':return '<b>'+esc(car.name)+'</b>'+form(field('days','Antecedência (dias)',car.days,'number')+field('time','Horário',car.time,'time')+field('interval','Prazo óleo motor',distance(car.interval),'number'));
-      case 'single':return toggle('single')+toggle('oil','Especificação do óleo')+toggle('distance','KM atual')+toggle('next','Próxima troca de óleo')+toggle('insurance')+toggle('fuel');
+      case 'single':return prefs.single?form('<div class="uc-options">'+summaryFields.map((name,i)=>`<label><input type="checkbox" name="s${i}" ${enabled(i)?'checked':''}>${caption(name)}</label>`).join('')+'</div>'):L('Ative o Card Único para escolher os itens.');
+      case 'pressure':return form(['front','rear'].map((k,i)=>field(k,text(summaryFields[35+i])+' ('+prefs.pressure+')',car[k]?+(car[k]/(prefs.pressure==='bar'?14.5038:1)).toFixed(2):'','number')).join(''));
+      case 'clip':return simulated()+form('<input name="file" type="file" accept="image/*,application/pdf" required>')+((docs.get(car)||{})[docGroup]||[]).map(n=>'<p>'+esc(n)+'</p>').join('');
       case 'add':return form(field('name','Como chamar seu veículo?'),'Adicionar');
       case 'oil':return form(field('oil','Especificação do óleo',car.oil));
       case 'km':return form(field('km',unit(),distance(car.km),'number'));
-      case 'insurance':return form(field('insurance','Seguradora',car.insurance)+field('policy','Apólice',car.policy||'','text','')+field('end','Vencimento',car.end||'','date',''));
+      case 'insurance':return form(field('insurance','Seguradora',car.insurance)+field('policy','Apólice',car.policy||'','text','')+field('end','Vencimento',car.end||'','date','')+field('phone','Telefone do seguro',car.phone||'','tel','')+field('whatsapp','WhatsApp do seguro',car.whatsapp||'','tel',''));
       case 'choose':return types.map((v,i)=>btn('new',v,'af-add',`data-index="${i}"`)).join('')+btn('back','Cancelar','af-cancel');
       case 'edit': {
         const r=car.records[editing]||{date:new Date().toISOString().slice(0,10),km:car.km,interval:type===0?car.interval:0};
-        return form((type===5?field('custom','Tipo de registro',r.custom||''):'')+field('date','Data',r.date,'date')+field('km',text('Quilometragem')+' ('+unit()+')',distance(r.km),'number')+(type===0?field('oil','Especificação do óleo',r.oil||car.oil,'text',''):'')+field('interval',text('Intervalo')+' ('+unit()+')',distance(r.interval),'number')+field('notes','Observações',r.notes||'','text',''))+(editing>=0?btn('complete','Concluir e criar novo registro'):'');
+        return form((type===5?field('custom','Tipo de registro',r.custom||''):'')+field('date','Data',r.date,'date')+field('km',text('Quilometragem')+' ('+unit()+')',distance(r.km),'number')+(type===0?field('oil','Especificação do óleo',r.oil||car.oil,'text',''):'')+field('interval',text('Intervalo')+' ('+unit()+')',distance(r.interval),'number')+extrasFor(r,type)+field('notes','Observações',r.notes||'','text',''))+(editing>=0?btn('complete','Concluir e criar novo registro'):'');
       }
       case 'records':return records();
-      case 'fuel':return form(choice('fuelUnit','Unidade',['L','kWh','m³'])+field('qty','Quantidade','','number')+field('cost','Valor total (R$)','','number'),'Salvar abastecimento')+car.fills.slice().reverse().map(f=>`<div class="af-row">${fmt(f.qty)} ${f.unit} · R$ ${amount(f.cost)} · R$ ${amount(f.cost/f.qty)}/${f.unit}</div>`).join('');
+      case 'fuel':return form(choice('fuelUnit','Unidade',['L','kWh','m³'])+field('kind','Combustível ou energia','','text','')+field('odo','Quilometragem',distance(car.km),'number')+field('qty','Quantidade','','number')+field('cost','Valor total (R$)','','number'),'Salvar abastecimento')+car.fills.slice().reverse().map(f=>`<div class="af-row">${fmt(f.qty)} ${f.unit} · R$ ${amount(f.cost)} · R$ ${amount(f.cost/f.qty)}/${f.unit}</div>`).join('');
       case 'driver':return simulated()+toggle('driver')+btn('ride','Simulação de corrida')+btn('security','Gravação de segurança')+
         `<b>${L('Mostrar na faixa')}</b>`+toggle('kmRate','Valor por km')+toggle('hourly','Valor por hora')+toggle('minute','Valor por minuto')+toggle('rating','Nota do passageiro')+
         form(metrics.map(([lo,hi,title])=>`<b>${L(title)}</b><div class="af-pair">${field(lo,'Amarelo',prefs[lo],'number')+field(hi,'Verde',prefs[hi],'number')}</div>`).join('')+field('duration','Duração da faixa (segundos)',prefs.duration,'number','required max="60"')+field('opacity','Opacidade (%)',prefs.opacity,'range','max="100"'));
@@ -435,6 +505,16 @@
     if(!b)return;
     const {go:action,index,id}=b.dataset;
     switch(action){
+      case 'expand':{
+        const y=screen.scrollTop;
+        car.open ||= {};
+        car.open[index]=!car.open[index];render();screen.scrollTop=y;return;
+      }
+      case 'service':type=+index;editing=latest(type);return go('edit');
+      case 'calibrate':car.calibration=today();render();return;
+      case 'clip':docGroup=+index;
+        if(docGroup<5&&latest(docGroup)<0){type=docGroup;editing=-1;return go('edit');}
+        return go('clip');
       case 'nextCar':car=cars[(cars.indexOf(car)+1)%cars.length];return go('home');
       case 'car':car=cars[+index];return go('home');
       case 'menu':case 'language':if(page===action)return go('back');stack=['home'];page=action;return render();
@@ -457,22 +537,29 @@
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&page!=='home')go('back')});
   root.addEventListener('submit',e=>{
     e.preventDefault();
+    if(page==='single'){prefs.summary=summaryFields.map((_,i)=>e.target.elements['s'+i].checked);return go('home');}
+    if(page==='clip'){
+      if(!docs.has(car))docs.set(car,{});
+      (docs.get(car)[docGroup] ||= []).push(e.target.elements.file.files[0].name);
+      return render();
+    }
     const data=Object.fromEntries(new FormData(e.target));
-    for(const el of e.target.elements)if(el.name)data[el.name]=['number','range'].includes(el.type)?el.valueAsNumber:el.value.trim();
+    for(const el of e.target.elements)if(el.name)data[el.name]=el.type==='checkbox'?el.checked:['number','range'].includes(el.type)?el.valueAsNumber:el.value.trim();
     const error=(msg='Digite valores maiores que zero.')=>{const el=e.target.querySelector('.sim-error');el.textContent=text(msg);screen.scrollTop=screen.scrollHeight};
     switch(page){
       case 'add':if(!data.name)return error('Digite um nome para o veículo.');car=vehicle(data.name);cars.push(car);break;
+      case 'pressure':for(const k of ['front','rear'])car[k]=data[k]*(prefs.pressure==='bar'?14.5038:1);break;
       case 'km':car.km=kmValue(data.km);break;
       case 'oil':case 'insurance':Object.assign(car,data);break;
       case 'alerts':Object.assign(car,data,{interval:kmValue(data.interval)});return go('back');
       case 'profile':case 'security':Object.assign(prefs,data);return go('back');
       case 'edit':{
         const r={...data,type,km:kmValue(data.km),interval:kmValue(data.interval)};
-        if(type===0&&r.oil&&editing<0)car.oil=r.oil;
+        if(type===0&&r.oil)car.oil=r.oil;
         if(editing<0)car.records.push(r);else car.records[editing]=r;
         car.km=Math.max(car.km,r.km);break;
       }
-      case 'fuel':if(!data.qty||!data.cost)return error();prefs.fuelUnit=data.fuelUnit;car.fills.push({...data,unit:data.fuelUnit});break;
+      case 'fuel':if(!data.qty||!data.cost)return error();prefs.fuelUnit=data.fuelUnit;car.fills.push({...data,unit:data.fuelUnit,date:today(),km:kmValue(data.odo)});break;
       case 'driver':
         if(metrics.some(([lo,hi])=>data[lo]>=data[hi])||data.ratingHigh>5||data.duration<1)return error('Revise os limites.');
         Object.assign(prefs,data);return go('back');
