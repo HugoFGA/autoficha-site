@@ -74,3 +74,54 @@ body{background:#0b141a;color:#e4f1eb}.site-header{background:#102d2a;box-shadow
 @media (max-width: 600px) {
   .plans thead button { padding: 10px 7px; gap: .25em; }
 }
+
+/* AutoFicha 2.43 – demonstração */
+#simulator{--surface:#f0f3ed;--card:#fff;--ink:#102d2a;--soft:#526b63;--line:#d5ded8;--accent:#185d55}
+#simulator.af-dark{--surface:#0b141a;--card:#1b2d29;--ink:#edf7ef;--soft:#c1d5ca;--line:#344d42;--accent:#c4ee8b}
+.sim-app-head button{background:none;border:none;color:white;cursor:pointer;min-width:32px;height:34px;font-size:22px}
+.sim-app-head button:first-of-type{margin-left:auto;font-size:16px}
+.sim-app-head small{color:#cee4db;font-size:9px}
+#simulator .sim-screen,.af-dock{background:var(--surface);color:var(--ink);font:12px/1.35 Arial,sans-serif}
+#simulator .sim-screen{min-height:0;padding:10px 12px;overscroll-behavior:contain}
+#simulator .sim-view-head{margin:0 0 10px;font-size:14px}
+.sim-view-head strong{text-align:center}
+.af-dock:not(:empty){padding:9px 0 13px;text-align:center}
+#simulator .af-add,#simulator .af-cancel{cursor:pointer;background:linear-gradient(#d9fa82,#a7d42e);color:#102d2a;border:1px solid #7b9e20;box-shadow:0 2px 2px #173c3222;border-radius:8px;min-height:31px;padding:5px 13px;font-weight:700}
+#simulator .af-cancel{background:linear-gradient(#ffe098,#ffb93e);border-color:#b87819}
+.sim-screen>.af-add,.sim-screen>.af-cancel{width:100%;margin:3px 0}
+.af-tabs,.af-tabs>div,.af-actions,.af-split{display:flex;align-items:center;gap:6px}
+.af-tabs{margin-bottom:10px}
+.af-tabs>div{flex:1;overflow:auto;scrollbar-width:thin}
+.af-tabs>div button{white-space:nowrap;padding:7px 12px;border:0;border-radius:20px;background:var(--line);color:var(--ink);font-weight:bold}
+.af-tabs button[aria-pressed=true]{background:linear-gradient(#28776a,#144b45);color:white}
+.af-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.af-actions{justify-content:flex-end;margin:10px 0}
+#simulator .af-tile,.af-unified{display:grid;gap:5px;width:100%;padding:10px;margin:0 0 7px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);text-align:left;box-shadow:0 2px 3px #102d2a12;overflow-wrap:anywhere}
+.af-tile span,.af-note,.af-tile small{color:var(--soft);font-size:11px}
+.af-tile i{float:right;color:var(--accent);font-size:14px}
+.af-tile strong{font-size:13px}
+.af-label,.af-note{display:block;margin:10px 0 7px;font-weight:bold}
+#simulator .af-highlight{border-left:4px solid #9abc2a}
+.af-tile .af-due,.sim-screen .sim-error{color:#bd3542}
+.af-dark .sim-error,.af-dark .af-due{color:#ffbabb}
+.af-row,.af-split{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:6px;min-height:37px;background:var(--card);color:var(--ink);padding:7px 10px;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.af-split{padding:0 10px 0 0}
+.af-split button{border:none;text-decoration:underline}
+.sim-screen button:disabled{opacity:.46;cursor:default}
+.sim-screen input[role=switch]{appearance:none;flex:none;cursor:pointer;width:31px;height:18px;background:#81918a;border-radius:15px;margin:0;padding:2px}
+.sim-screen input[role=switch]:before{content:"";display:block;width:14px;height:14px;background:white;border-radius:50%}
+.sim-screen input[role=switch]:checked{background:#28776a}
+.sim-screen input[role=switch]:checked:before{transform:translateX(13px);background:#dcff78}
+#simulator .sim-field{color:var(--ink);margin:9px 0;min-width:0}
+#simulator .sim-field input,#simulator select{color:var(--ink);background:var(--card);border:1px solid var(--line);padding:7px;border-radius:6px;width:100%;min-width:0;min-height:33px;font:13px Arial,sans-serif}
+#simulator a{color:var(--accent)}
+.af-strip{display:flex;flex-wrap:wrap;background:#102d2a;gap:6px;padding:8px;border-radius:8px;justify-content:center}
+.af-strip .good{color:#d9fa82}.af-strip .mid{color:#ffda66}.af-strip .bad{color:#ff9696}
+.af-info{background:#102d2a;color:#d6e7dd;font:10px/1.4 Arial,sans-serif;padding:0 12px 9px}
+.af-info div+div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+#simulator .af-info a{color:#d6e7dd;text-decoration:underline}
+.af-tabs>div{position:relative}
+.af-home{color:var(--accent);border:none;background:none;cursor:pointer;font-weight:bold}
+.af-dark .sim-screen{color-scheme:dark}
+.sim-screen .af-tile:hover,.sim-screen button.af-row:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.sim-screen .af-next{background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:0;min-width:25px;height:30px;font:bold 21px Arial}
