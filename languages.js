@@ -557,6 +557,37 @@ function translated(text, language) {
   const index = languageIndex[language];
   return index === undefined || !Object.prototype.hasOwnProperty.call(translations, text) ? text : translations[text][index];
 }
+const plansTable = document.querySelector('#planos table');
+const planHeaders = [...plansTable.tHead.rows[0].cells];
+const planBody = plansTable.tBodies[0];
+const fixedPlan = planBody.querySelector('[data-fixed]');
+const planRows = [...planBody.querySelectorAll('[data-free]')];
+let sortColumn = 1;
+let ascending = true;
+
+function sortPlans() {
+  const collator = new Intl.Collator(document.documentElement.lang, {
+    numeric: true, sensitivity: 'base'
+  });
+  const ordered = planRows.slice().sort((a, b) => {
+    const diff = sortColumn === 1
+      ? Number(a.dataset.free) - Number(b.dataset.free)
+      : collator.compare(a.cells[sortColumn].textContent, b.cells[sortColumn].textContent);
+    return ascending ? diff : -diff;
+  });
+  ordered.forEach(row => planBody.insertBefore(row, fixedPlan));
+  planHeaders.forEach(header => header.removeAttribute('aria-sort'));
+  planHeaders[sortColumn].setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+}
+
+planHeaders.forEach((header, column) => {
+  header.querySelector('button').addEventListener('click', () => {
+    ascending = column !== sortColumn || !ascending;
+    sortColumn = column;
+    sortPlans();
+  });
+});
+
 function setLanguage(language) {
   if (!Object.prototype.hasOwnProperty.call(languageLabels, language)) language = 'pt-BR';
   originals.forEach(([node, original]) => {
@@ -565,6 +596,7 @@ function setLanguage(language) {
   });
   translatedAttributes.forEach(([element, attribute, original]) => element.setAttribute(attribute, translated(original, language)));
   document.documentElement.lang = language;
+  sortPlans();
   document.getElementById('language-label').textContent = languageLabels[language];
   document.title = translated(originalTitle, language);
   metaDescription.content = translated(originalDescription, language);
