@@ -1,11 +1,36 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "controle absoluto.": ["controlo absoluto.", "complete control.", "el control absoluto.", "全面掌控，省下更多。"],
+  "Para quem divide o carro, cuida da manutenção ou dirige a trabalho.": ["Para quem partilha o carro, trata da manutenção ou conduz em trabalho.", "For people who share a car, maintain it or drive for work.", "Para quienes comparten el coche, lo mantienen o conducen por trabajo.", "适合家庭共用、日常保养和职业驾驶。"],
+  "Veículo compartilhado": ["Veículo partilhado", "Shared vehicle", "Vehículo compartido", "共享车辆"],
+  "Convide por e-mail quem usa o carro com você. Os dois podem registrar abastecimentos e manutenções no mesmo histórico.": ["Convide por e-mail quem usa o carro consigo. Ambos podem registar abastecimentos e manutenções no mesmo histórico.", "Invite another driver by email. Both of you can log fuel stops and maintenance in one history.", "Invita por correo a quien usa el coche contigo. Ambos podrán registrar repostajes y mantenimiento en el mismo historial.", "通过电子邮件邀请共同用车的人，一起记录加油和保养情况。"],
+  "Teste restrito a contas autorizadas. Convites por WhatsApp, arquivo ou QR Code.": ["Teste restrito a contas autorizadas. Convites por WhatsApp, ficheiro ou código QR.", "Testing is limited to authorized accounts. Invite via WhatsApp, file or QR code.", "Prueba limitada a cuentas autorizadas. Invitaciones por WhatsApp, archivo o código QR.", "仅限授权账号测试。可通过 WhatsApp、文件或二维码邀请。"],
+  "Backup no Google Drive": ["Cópia de segurança no Google Drive", "Google Drive backup", "Copia de seguridad en Google Drive", "Google 云端硬盘备份"],
+  "Guarde registros, fotos e anexos em uma pasta privada. Restaure uma cópia sem apagar os dados atuais.": ["Guarde registos, fotos e anexos numa pasta privada. Restaure uma cópia sem apagar os dados atuais.", "Keep records, photos and attachments in a private folder. Restore a copy without deleting current data.", "Guarda registros, fotos y adjuntos en una carpeta privada. Restaura una copia sin borrar los datos actuales.", "将记录、照片和附件保存到私人文件夹，恢复副本时保留原有数据。"],
+  "Em teste restrito. Não é preciso compartilhar o veículo para fazer backup.": ["Em teste restrito. Pode fazer cópias de segurança sem partilhar o veículo.", "Limited testing. You can back up without sharing your vehicle.", "Prueba restringida. Puedes hacer una copia sin compartir el vehículo.", "仅限指定账号测试。无需共享车辆即可备份。"],
+  "Recusa automática de corridas": ["Recusa automática de viagens", "Automatic ride rejection", "Rechazo automático de viajes", "自动拒单"],
+  "Na prévia, cadastre palavras ou expressões, como nomes de bairros e cidades, e escolha um tempo de 1 a 10 segundos.": ["Na pré-visualização, indique palavras ou expressões, como nomes de bairros e cidades, e escolha um tempo de 1 a 10 segundos.", "In the preview, enter keywords or phrases such as neighborhood or city names and set a delay of 1 to 10 seconds.", "En la vista previa, escribe palabras o frases como nombres de barrios o ciudades y elige un tiempo de 1 a 10 segundos.", "在预览中输入街区或城市等关键词，并设置 1 至 10 秒的延迟。"],
+  "Somente configuração. Nenhuma corrida é recusada automaticamente.": ["Apenas configuração. Nenhuma viagem é recusada automaticamente.", "Settings preview only. No rides are automatically rejected.", "Solo configuración. No se rechaza ningún viaje automáticamente.", "仅可配置，不会自动拒单。"],
+  "Teste restrito": ["Teste restrito", "Limited testing", "Prueba restringida", "限定测试"],
+  "Prévia de configuração": ["Pré-visualização das definições", "Settings preview", "Vista previa de ajustes", "设置预览"],
+  "Backup e compartilhamento": ["Cópias e partilha", "Backup and sharing", "Copia y uso compartido", "备份与共享"],
+  "Backup": ["Cópia de segurança", "Backup", "Copia de seguridad", "备份"],
+  "Backup automático": ["Cópia automática", "Automatic backup", "Copia automática", "自动备份"],
+  "Encaminhar convite": ["Enviar convite", "Forward invitation", "Enviar invitación", "转发邀请"],
+  "Arquivo de convite": ["Ficheiro de convite", "Invitation file", "Archivo de invitación", "邀请文件"],
+  "QR Code": ["Código QR", "QR code", "Código QR", "二维码"],
+  "Simulação sem acesso ao Drive ou envio de convites.": ["Simulação sem acesso ao Drive ou envio de convites.", "Demo only. No Drive access or invitations sent.", "Simulación sin acceso a Drive ni envío de invitaciones.", "仅供演示，不会访问云端硬盘或发送邀请。"],
+  "Tempo para recusar (s)": ["Tempo para recusar (s)", "Rejection delay (s)", "Tiempo para rechazar (s)", "拒单延迟（秒）"],
+  "Palavras, bairros ou cidades": ["Palavras, bairros ou cidades", "Keywords, neighborhoods or cities", "Palabras, barrios o ciudades", "关键词、街区或城市"],
+  "+ veículo": ["+ veículo", "+ vehicle", "+ vehículo", "+ 车辆"],
+  "+ Registro": ["+ Registo", "+ Record", "+ Registro", "+ 记录"],
+
   "Motorista Profissional (Copiloto / Cálculo de ganhos / Semáforo)": ["Motorista Profissional (Copiloto / Cálculo de ganhos / Semáforo)", "Professional Driver (Co-pilot / Earnings / Traffic light)", "Conductor Profesional (Copiloto / Cálculo de ganancias / Semáforo)", "专业司机（副驾驶 / 收益计算 / 红绿灯）"],
   "Grátis por 30 dias": ["Grátis durante 30 dias", "Free for 30 days", "Gratis durante 30 días", "免费试用 30 天"],
   "Vídeo e áudio no aparelho, com notificação do Android.": ["Vídeo e áudio no dispositivo, com notificação do Android.", "Video and audio on the device, with an Android notification.", "Vídeo y audio en el dispositivo, con notificación de Android.", "视频和音频保存在设备上，Android 会显示通知。"],
   "Gravação silenciosa: vídeo e áudio salvos no aparelho, com escolha de câmera e notificação de gravação do Android.": ["Gravação silenciosa: vídeo e áudio guardados no dispositivo, com escolha da câmara e notificação de gravação do Android.", "Silent recording: video and audio saved on the device, with camera selection and an Android recording notification.", "Grabación silenciosa: vídeo y audio guardados en el dispositivo, con selección de cámara y notificación de grabación de Android.", "静音录像：视频和音频保存在设备上，可选择摄像头，并显示 Android 录制通知。"],
   "O novo limite de 30 dias para Motorista Profissional e gravação passa a valer após a atualização do aplicativo.": ["O novo limite de 30 dias para Motorista Profissional e gravação entra em vigor após a atualização da aplicação.", "The new 30-day limit for Professional Driver and recording takes effect after the app update.", "El nuevo límite de 30 días para Conductor Profesional y grabación entra en vigor tras actualizar la aplicación.", "专业司机及录像功能的新 30 天限制将在应用更新后生效。"],
-  "Seu carro custa menos quando você tem": ["O seu carro custa menos quando tem", "Your car costs less when you have", "Tu coche cuesta menos cuando tienes", "掌握爱车，"],
+  "Seu carro custa menos quando você tem": ["O seu carro custa menos quando tem", "Your car costs less when you have", "Tu coche cuesta menos cuando tienes", "用车成本，"],
   "controle.": ["controlo.", "control.", "el control.", "省下更多。"],
   "DEMONSTRAÇÃO INTERATIVA": ["DEMONSTRAÇÃO INTERATIVA", "INTERACTIVE DEMO", "DEMOSTRACIÓN INTERACTIVA", "互动演示"],
   "Toque para experimentar • dados de demonstração": ["Toque para experimentar • dados de demonstração", "Tap to try • demo data", "Toca para probar • datos de demostración", "点击体验 • 模拟数据"],
@@ -572,7 +597,7 @@ function sortPlans() {
   const ordered = planRows.slice().sort((a, b) => {
     const diff = sortColumn === 1
       ? Number(a.dataset.free) - Number(b.dataset.free)
-      : collator.compare(a.cells[sortColumn].textContent, b.cells[sortColumn].textContent);
+      : collator.compare((a.cells[sortColumn] || a.cells[1]).textContent, (b.cells[sortColumn] || b.cells[1]).textContent);
     return ascending ? diff : -diff;
   });
   ordered.forEach(row => planBody.insertBefore(row, fixedPlan));
