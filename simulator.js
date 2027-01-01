@@ -435,12 +435,28 @@
       return toggle(k);
     }).join('')+btn('profile','Perfil e preferências')+btn('certificate','Gerar certificado')+btn('transfer','Importar / Exportar')+btn('about','Sobre');
   }
-  const labels={drive:'Backup e compartilhamento',refuse:'Recusa automática de corridas',invites:'Encaminhar convite',menu:'Configurações',language:'Idioma',profile:'Perfil e preferências',alerts:'Alertas e prazos',
+  const labels={scan:'Digitalização Inteligente',review:'Digitalização Inteligente',saved:'Registro salvo na demonstração',drive:'Backup e compartilhamento',refuse:'Recusa automática de corridas',invites:'Encaminhar convite',menu:'Configurações',language:'Idioma',profile:'Perfil e preferências',alerts:'Alertas e prazos',
     add:'Adicionar veículo',oil:'Óleo que usa',km:'KM atual',insurance:'Seguro',fuel:'Abastecimento',
     choose:'Novo Registro',edit:'Editar',driver:'Motorista Profissional',ride:'Simulação de corrida',
     single:'Itens do Card Único',pressure:'Calibragem dos pneus',clip:'Adicionar anexo',obd:'OBDII',sensors:'Sensores OBDII',about:'Sobre o AutoFicha',
     certificate:'Gerar certificado',transfer:'Importar / Exportar',records:'Registros',security:'Gravação de segurança'};
   const metrics=[['low','high','Ganhos por km'],['hourLow','hourHigh','Ganhos por hora'],['ratingLow','ratingHigh','Nota do passageiro']];
+  const samples=[
+    {title:'Cupom de abastecimento',place:'Posto Horizonte',kind:'Gasolina aditivada',unit:'L',price:6.29,qty:40,file:'cupom.jpg'},
+    {title:'Comprovante de recarga',place:'Estação Solar',kind:'Energia elétrica',unit:'kWh',price:2.10,qty:20.5,file:'recarga.pdf'}
+  ];
+  let sample;
+  function scanReview(){
+    const {title,place,kind,unit:u,price,qty,day,odo}=sample;
+    const total=+(price*qty).toFixed(2);
+    return simulated()+`<strong>${L(title)}</strong><p>${L('Confira os campos antes de salvar.')}</p>
+      <details class="scan-text"><summary>${L('Ver texto reconhecido')}</summary>
+      <div>${place}<br>${date(day)} · ${mileage(odo)}<br>${L(kind)}<br>${fmt(qty)} ${u} × R$ ${amount(price)} = R$ ${amount(total)}</div></details>`
+      +form(field('date','Data',day,'date')+field('odo',text('Quilometragem')+' ('+unit()+')',distance(odo),'number')
+      +field('kind','Combustível ou energia',text(kind))+field('place',u==='L'?'Posto':'Local da recarga',place)
+      +field('price',u==='L'?'Preço por litro':'Preço por kWh',price,'number')
+      +field('qty',text('Quantidade')+' ('+u+')',qty,'number')+field('cost','Valor total (R$)',total,'number'));
+  }
   function view(){
     switch(page){
       case 'home': return home();
@@ -458,7 +474,14 @@
       case 'oil':return form(field('oil','Especificação do óleo',car.oil));
       case 'km':return form(field('km',unit(),distance(car.km),'number'));
       case 'insurance':return form(field('insurance','Seguradora',car.insurance)+field('policy','Apólice',car.policy||'','text','')+field('end','Vencimento',car.end||'','date','')+field('phone','Telefone do seguro',car.phone||'','tel','')+field('whatsapp','WhatsApp do seguro',car.whatsapp||'','tel',''));
-      case 'choose':return types.map((v,i)=>btn('new',v,'af-add',`data-index="${i}"`)).join('')+btn('back','Cancelar','af-cancel');
+      case 'scan':return simulated()+`<p class="scan-local">${L('No app, o documento é processado no próprio aparelho.')}</p><p>${L('Escolha um exemplo para simular a leitura. No app, use a câmera, uma imagem, PDF ou TXT.')}</p>`
+        +samples.map((item,i)=>`<button type="button" class="af-tile scan-sample" data-go="sample" data-index="${i}"><span>${L(item.title)} · ${item.file.split('.').pop().toUpperCase()}</span><strong>${item.place}</strong><small>${fmt(item.qty)} ${item.unit} · R$ ${amount(item.qty*item.price)}</small></button>`).join('');
+      case 'review':return scanReview();
+      case 'saved':{
+        const r=car.fills.at(-1);
+        return simulated()+`<p>✓ ${esc(car.name)} · ${date(r.date)}</p><p>${esc(r.place)} · ${esc(r.kind)}</p><strong>${fmt(r.qty)} ${r.unit} · R$ ${amount(r.cost)}</strong><p>📎 ${r.file}</p>`+btn('fuel','Combustível e energia')+btn('scan','Digitalização Inteligente','af-add');
+      }
+      case 'choose':return btn('scan','Digitalização Inteligente','af-add')+types.map((v,i)=>btn('new',v,'af-add',`data-index="${i}"`)).join('')+btn('back','Cancelar','af-cancel');
       case 'edit': {
         const r=car.records[editing]||{date:new Date().toISOString().slice(0,10),km:car.km,interval:type===0?car.interval:0};
         return form((type===5?field('custom','Tipo de registro',r.custom||''):'')+field('date','Data',r.date,'date')+field('km',text('Quilometragem')+' ('+unit()+')',distance(r.km),'number')+(type===0?field('oil','Especificação do óleo',r.oil||car.oil,'text',''):'')+field('interval',text('Intervalo')+' ('+unit()+')',distance(r.interval),'number')+extrasFor(r,type)+field('notes','Observações',r.notes||'','text',''))+(editing>=0?btn('complete','Concluir e criar novo registro'):'');
@@ -474,7 +497,7 @@
       case 'sensors':return simulated()+[['Motor','850 rpm'],['Temperatura','87 °C'],['Bateria','13,8 V']].map(([key,v])=>`<div class="af-row">${L(key)} <b>${v}</b></div>`).join('');
       case 'transfer':return simulated()+'<p>'+hint(0)+'</p>'+btn('export','Exportar')+btn('import','Importar','af-row',backup?'':'disabled')+'<p role="status"></p>';
       case 'certificate':return simulated()+`<h3>AutoFicha · ${esc(car.name)}</h3><p>${esc(prefs.name)} · ${mileage(car.km)} · ${esc(car.oil)}</p>`+car.records.map(r=>`<div class="af-row">${titleOf(r)} · ${date(r.date)}</div>`).join('');
-      case 'about':return `<h3>AutoFicha 2.50</h3><p>${L('Desenvolvedor')} · Hugo Alves</p><a href="privacy/${language}.html" target="_blank" rel="noopener">${L('Política de Privacidade')}</a>`+simulated();
+      case 'about':return `<h3>AutoFicha 2.53</h3><p>${L('Desenvolvedor')} · Hugo Alves</p><a href="privacy/${language}.html" target="_blank" rel="noopener">${L('Política de Privacidade')}</a>`+simulated();
     }
   }
 
@@ -488,6 +511,7 @@
     menu.setAttribute('aria-label',text('Configurações'));
     menu.setAttribute('aria-expanded',page==='menu');
     root.querySelector('[data-demo-title]').textContent=tr('DEMONSTRAÇÃO INTERATIVA');
+    root.querySelector('.scan-link').textContent=text('Testar Digitalização Inteligente');
     const title=page==='edit'?types[type]:labels[page];
     screen.innerHTML=(page==='home'?'':`<div class="sim-view-head"><button class="sim-back" data-go="back" aria-label="${L('Voltar')}">‹</button><strong>${L(title)}</strong><span></span></div>`)+view();
     screen.scrollTop=0;
@@ -509,6 +533,8 @@
     if(!b)return;
     const {go:action,index,id}=b.dataset;
     switch(action){
+      case 'scan':if(page==='scan')return;return go('scan');
+      case 'sample':sample={...samples[+index],day:today(),odo:car.km||48500};return go('review');
       case 'expand':{
         const y=screen.scrollTop;
         car.open ||= {};
@@ -530,6 +556,11 @@
       case 'import':if(backup){cars.splice(0,cars.length,...JSON.parse(backup));car=cars[0];go('home');}return;
       default:go(action);
     }
+  });
+  root.addEventListener('input',e=>{
+    if(page!=='review'||!['price','qty'].includes(e.target.name))return;
+    const fields=e.target.form.elements;
+    fields.cost.value=(fields.qty.valueAsNumber*fields.price.valueAsNumber||0).toFixed(2);
   });
   root.addEventListener('change',e=>{
     const k=e.target.dataset.setting;
@@ -565,6 +596,11 @@
         if(editing<0)car.records.push(r);else car.records[editing]=r;
         car.km=Math.max(car.km,r.km);break;
       }
+      case 'review':
+        if(!data.qty||!data.price||!data.cost||!data.kind||!data.place||Math.abs(data.price*data.qty-data.cost)>.0051)
+          return error('Confira o total, o preço e a quantidade.');
+        car.fills.push({...data,km:kmValue(data.odo),unit:sample.unit,file:sample.file});
+        prefs.fuel=true;prefs.fuelUnit=sample.unit;stack=['home'];page='saved';return render();
       case 'fuel':if(!data.qty||!data.cost)return error();prefs.fuelUnit=data.fuelUnit;car.fills.push({...data,unit:data.fuelUnit,date:today(),km:kmValue(data.odo)});break;
       case 'driver':
         if(metrics.some(([lo,hi])=>data[lo]>=data[hi])||data.ratingHigh>5||data.duration<1)return error('Revise os limites.');

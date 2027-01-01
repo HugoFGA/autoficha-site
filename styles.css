@@ -150,3 +150,13 @@ body{background:#0b141a;color:#e4f1eb}.site-header{background:#102d2a;box-shadow
 
 .sim-phone textarea.af-console{display:block;width:100%;box-sizing:border-box;background:#000;color:#9cfab7;border:1px solid #497666;border-radius:8px;padding:9px;font:13px/1.45 monospace;resize:vertical}
 @media(min-width:601px) and (max-width:900px){.feature-grid.three-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.scan-local{display:block;font-weight:500;font-size:13px;line-height:1.45;margin-top:5px}
+#planos .scan-local{color:#95dfc3;max-width:36ch}
+.scan-link{margin-top:22px;border:1px solid #86d7ba;border-radius:24px;background:#143e36;color:#cef9d7;font:inherit;font-size:14px;font-weight:700;padding:10px 17px;cursor:pointer}
+.scan-link:hover,.scan-link:focus-visible{background:#c5f344;color:#102d2a}
+.scan-link+.demo-note{max-width:34ch;text-align:center;margin-top:9px}
+.sim-screen .scan-local{border-inline-start:3px solid #39aa82;padding-inline-start:10px;font-weight:700}
+.sim-screen .scan-sample{display:grid;gap:5px;width:100%;margin:11px 0;text-align:start}
+.scan-text summary{cursor:pointer;font-weight:bold}
+.scan-text div{background:#fffdf3;color:#192823;padding:12px;margin:8px 0;font:12px/1.7 monospace;border-block:1px dashed #777}
