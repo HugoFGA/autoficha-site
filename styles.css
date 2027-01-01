@@ -160,3 +160,14 @@ body{background:#0b141a;color:#e4f1eb}.site-header{background:#102d2a;box-shadow
 .sim-screen .scan-sample{display:grid;gap:5px;width:100%;margin:11px 0;text-align:start}
 .scan-text summary{cursor:pointer;font-weight:bold}
 .scan-text div{background:#fffdf3;color:#192823;padding:12px;margin:8px 0;font:12px/1.7 monospace;border-block:1px dashed #777}
+
+/* Tutorial de gravação */
+.hero-highlights .tutorial-link{justify-self:start;font-size:14px;font-weight:700;color:#175b45;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.recording-guide{scroll-margin-top:96px;display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:clamp(24px,4vw,60px);padding-block:28px 68px}
+.recording-guide h2{font:800 clamp(26px,3vw,40px)/1.13 Manrope,sans-serif;letter-spacing:-.035em;margin:12px 0 20px}
+.guide-duration{font-size:14px;color:#23634c}
+.recording-guide ol{padding-left:1.4em;margin:0;line-height:1.5;color:#34574d;font-size:16px}
+.recording-guide li{padding-left:.25em;margin-top:10px}
+.recording-guide li::marker{color:#197252;font-weight:700}
+.recording-guide video{display:block;width:100%;height:auto;min-width:0;aspect-ratio:8/5;border-radius:18px;background:#102e28;box-shadow:0 14px 35px #102e2826}
+@media(max-width:850px){.recording-guide{grid-template-columns:minmax(0,1fr);padding-block:12px 42px;gap:16px}.recording-guide>div{display:contents}.recording-guide h2{margin:0}.recording-guide video{grid-row:3}.recording-guide ol{grid-row:4;font-size:15px}}

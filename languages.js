@@ -1,5 +1,13 @@
 /* Portuguese (Brazil) is the default; the selected language stays on this device. */
 const translations = {
+  "Assistir ao tutorial": ["Ver tutorial", "Watch tutorial", "Ver tutorial", "观看教程"],
+  "Como usar a gravação silenciosa": ["Como usar a gravação silenciosa", "How to use silent recording", "Cómo usar la grabación silenciosa", "如何使用静默录像"],
+  "45 s · Vídeo em português": ["45 s · Vídeo em português", "45 s · Video in Portuguese", "45 s · Vídeo en portugués", "45 秒 · 葡萄牙语视频"],
+  "Com o carro parado, abra o menu ⋮ e ative Motorista Profissional. Siga as instruções de acessibilidade.": ["Com o carro parado, abra o menu ⋮ e ative Motorista Profissional. Siga as instruções de acessibilidade.", "While parked, open the ⋮ menu and enable Professional Driver. Follow the accessibility instructions.", "Con el vehículo detenido, abre el menú ⋮ y activa Conductor profesional. Sigue las instrucciones de accesibilidad.", "停车后，打开 ⋮ 菜单并启用职业司机。按提示设置无障碍权限。"],
+  "Ative Gravação silenciosa, autorize a câmera, o microfone e as notificações e toque em Salvar.": ["Ative Gravação silenciosa, autorize a câmara, o microfone e as notificações e toque em Guardar.", "Enable silent recording, allow camera, microphone and notification permissions, then tap Save.", "Activa Grabación silenciosa, permite el uso de la cámara, el micrófono y las notificaciones y pulsa Guardar.", "开启静默录像，允许相机、麦克风和通知权限，然后点击保存。"],
+  "Fora do AutoFicha, toque no ícone flutuante para gravar vídeo e áudio. Toque de novo para parar.": ["Fora do AutoFicha, toque no ícone flutuante para gravar vídeo e áudio. Toque novamente para parar.", "Outside AutoFicha, tap the floating icon to record video and audio. Tap again to stop.", "Fuera de AutoFicha, toca el icono flotante para grabar vídeo y audio. Toca de nuevo para detener la grabación.", "离开 AutoFicha 后，点击悬浮图标录制视频和声音。再次点击即可停止。"],
+  "Para rever o vídeo, volte a Motorista Profissional e toque no nome Gravação silenciosa.": ["Para rever o vídeo, volte a Motorista Profissional e toque no nome Gravação silenciosa.", "To watch your video, go back to Professional Driver and tap the Silent recording label.", "Para ver el vídeo, vuelve a Conductor profesional y toca el nombre Grabación silenciosa.", "要回看视频，请返回职业司机并点击静默录像的名称。"],
+
   "Digitalização Inteligente": ["Digitalização inteligente", "Smart scanning", "Digitalización inteligente", "智能扫描"],
   "Testar Digitalização Inteligente": ["Experimentar digitalização inteligente", "Try smart scanning", "Probar digitalización inteligente", "体验智能扫描"],
   "No app, o documento é processado no próprio aparelho.": ["Na aplicação, o documento é processado no próprio dispositivo.", "The app processes documents on your device.", "La app procesa el documento en tu dispositivo.", "应用直接在您的设备上处理文档。"],
