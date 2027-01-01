@@ -298,7 +298,11 @@
     'zh-CN':['副本仅保存在本页面。导入会恢复副本中的车辆。','专业版试用：30 天','有序保养，车况常新。','返回车辆','配件和服务','撤销']
   };
   const hint=n=>(hints[language]||hints['pt-BR'])[n];
-  const text = value => native[language]?.[value] || summaryTexts[language]?.[value] || translated(tr(value), language);
+  const panelLabels = {"en": {"Funções": "Features", "Aparência": "Appearance", "Mais": "More", "Ferramentas": "Tools", "Análise das ofertas": "Offer analysis", "Faixa": "Banner", "Vermelho abaixo de": "Red below", "Verde a partir de": "Green from", "Testar faixa": "Test banner", "Fechar": "Close"}, "es": {"Funções": "Funciones", "Aparência": "Apariencia", "Mais": "Más", "Ferramentas": "Herramientas", "Análise das ofertas": "Análisis de ofertas", "Faixa": "Franja", "Vermelho abaixo de": "Rojo por debajo de", "Verde a partir de": "Verde a partir de", "Testar faixa": "Probar franja", "Fechar": "Cerrar"}, "zh-CN": {"Funções": "功能", "Aparência": "外观", "Mais": "更多", "Ferramentas": "工具", "Análise das ofertas": "订单分析", "Faixa": "横幅", "Vermelho abaixo de": "低于此值为红色", "Verde a partir de": "达到此值为绿色", "Testar faixa": "测试提示条", "Fechar": "关闭"}, "pt-PT": {"Funções": "Funções", "Aparência": "Aparência", "Mais": "Mais", "Ferramentas": "Ferramentas", "Análise das ofertas": "Análise das ofertas", "Faixa": "Faixa", "Fechar": "Fechar"}};
+  for(const [lang,record,search,fill] of [['en','Silent recording','Search','Refuel'],['es','Grabación silenciosa','Buscar','Repostar'],['pt-PT','Gravação silenciosa','Pesquisar','Abastecer'],['zh-CN','静默录像','搜索','加油']]){
+    Object.assign(panelLabels[lang],{'Gravação silenciosa':record,'Buscar':search,'Abastecer':fill});
+  }
+  const text = value => panelLabels[language]?.[value] || native[language]?.[value] || summaryTexts[language]?.[value] || translated(tr(value), language);
   const L = value => esc(text(value));
   const types = ['Troca de óleo motor','Troca de fluido de freio','Troca de líquido de arrefecimento','Troca de bateria','Troca de pneus','Outros'];
   const toggles = {
@@ -306,15 +310,17 @@
     simple:'Descrição simples', newest:'Registros: mais novos primeiro', highlight:'Destacar cards',
     compact:'Compactar cards', single:'Card Único', insurance:'Card do seguro', fuel:'Card de combustível'
   };
-  const prefs = {simple:true, insurance:true, unit:'km', pressure:'PSI', format:'DD/MM/AAAA',
+  const prefs = {dark:true,single:true,driver:true,simple:true, insurance:true, unit:'km', pressure:'PSI', format:'DD/MM/AAAA',
     clock:'24 horas', name:'', low:1.4, high:1.8, hourLow:35, hourHigh:40, ratingLow:4.6, ratingHigh:4.9,
     kmRate:true, hourly:true, rating:true, duration:8, opacity:95, oil:true, distance:true, next:true};
   const vehicle = name => ({name,km:0,oil:'',records:[],fills:[],insurance:'',days:7,time:'09:00',interval:10000});
   const cars = ['Tracker Uber','BYD Família','Bugre'].map(vehicle);
-  Object.assign(cars[0],{km:48500,oil:'5W-30',insurance:'Auto • 2027',records:[
+  Object.assign(cars[0],{km:48500,fills:[
+    {place:'Posto Azul',qty:30,unit:'L',km:48000,cost:180,date:'2026-11-01'},
+    {place:'Posto Verde',qty:35,unit:'L',km:48420,cost:210,date:'2026-12-01'}],oil:'5W-30',insurance:'Auto • 2027',records:[
     {type:0,km:40000,interval:10000,date:'2026-08-15',notes:''},
     {type:4,km:45000,interval:40000,date:'2026-10-10',notes:''}]});
-  let car=cars[0], page='home', stack=[], editing=-1, type=0, backup, ownLanguage='';
+  let fuelList=false,car=cars[0], page='home', stack=[], editing=-1, type=0, backup, ownLanguage='';
   const menu=root.querySelector('[data-go="menu"]');
   const flag=root.querySelector('[data-go="language"]');
   const btn=(go,title,cls='af-row',attrs='')=>`<button type="button" class="${cls}" data-go="${go}" ${attrs}>${L(title)}</button>`;
@@ -421,25 +427,87 @@
     return `<div class="af-tabs"><div>${tabs}</div><button class="af-next" data-go="nextCar" aria-label="${L('Escolha um veículo')}">›</button>${btn('add','+ veículo','af-add')}</div>
       ${basic}
       ${prefs.driver?btn('ride','Simulação de corrida','af-add'):''}${prefs.obd?btn('sensors','Sensores OBDII'):''}
-      ${car.records.length?`<div class="af-label">${L('Registros')} · ${car.records.length}</div>${records()}`:''}`;
+      <div class="af-find"><button data-go="listSwitch">${L(fuelList?'Combustível':'Registros')} ⇄</button><input type="search" aria-label="${L('Buscar')}" placeholder="${L('Buscar')}"></div>
+      <div class="af-entries">${fuelList?fills():records()}</div>`;
+  }
+  function fills(){
+    const rows=car.fills.map(f=>`<div class="af-row"><span>${esc(f.place||f.kind||text('Combustível'))}<br>${date(f.date)}</span><b>${fmt(f.qty)} ${esc(f.unit)} · R$ ${amount(f.cost)}</b></div>`);
+    return (prefs.newest?rows.reverse():rows).join('');
   }
   function records(){
     const list=car.records.map(recordRow);
     return (prefs.newest?list.reverse():list).join('');
   }
+const criteria={'Ganhos por km':[140,180,500],'Ganhos por hora':[3500,4000,10000],'Nota do passageiro':[460,490,500]};
+let draft={};
+function limits(name){
+ const [l,h,max]=criteria[name],lo=draft[name+0]??l,hi=draft[name+1]??h;
+ return [lo,hi,Math.max(max,hi)];
+}
+const limitText=v=>(v/100).toFixed(2).replace('.',',');
+function limitCard(name){
+ const [l,h,m]=limits(name);
+ return '<div class="limits" data-name="'+name+'"><b>'+L(name)+'</b>'+['Vermelho abaixo de','Verde a partir de'].map((label,i)=>'<label>'+L(label)+'<input name="'+metrics.find(m=>m[2]===name)[i]+'" inputmode="decimal" aria-label="'+L(name)+' · '+L(label)+'" value="'+limitText(i?h:l)+'"></label>').join('')+'<div class="rail" style="--lo:'+100*l/m+'%;--hi:'+100*h/m+'%"><i></i><i></i></div></div>';
+}
+function bindLimit(box){
+ const name=box.dataset.name,rail=box.querySelector('.rail'),fields=box.querySelectorAll('input');
+ let active=-1;
+ function change(i,v){
+  let [l,h,m]=limits(name);
+  if(Number.isFinite(v))draft[name+i]=i?Math.max(l+1,Math.min(name==='Nota do passageiro'?500:1000000,v)):Math.max(0,Math.min(h-1,v));
+  const [low,high,max]=limits(name);
+  fields[0].value=limitText(low);fields[1].value=limitText(high);
+  rail.style.setProperty('--lo',100*low/max+'%');rail.style.setProperty('--hi',100*high/max+'%');
+ }
+ fields.forEach((field,i)=>{
+  field.oninput=e=>e.stopPropagation();
+  field.onchange=()=>change(i,field.value.trim()?Math.round(Number(field.value.replace(',','.'))*100):NaN);
+  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();field.blur()}};
+ });
+ function value(e){const r=rail.getBoundingClientRect();return Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*limits(name)[2])}
+ rail.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  const [l,h]=limits(name),v=value(e);active=Math.abs(v-l)<=Math.abs(v-h)?0:1;
+  rail.setPointerCapture(e.pointerId);rail.children[active].classList.add('drag');change(active,v);
+ };
+ rail.onpointermove=e=>{if(active>=0&&e.isPrimary)change(active,value(e))};
+ rail.onlostpointercapture=()=>{if(active>=0)rail.children[active].classList.remove('drag');active=-1};
+
+}
+
+  const section=name=>'<h3>'+L(name)+'</h3>';
+  const split=k=>'<div class="af-split">'+btn(k,toggles[k])+'<input type="checkbox" role="switch" aria-label="'+L(toggles[k])+'" data-setting="'+k+'" '+(prefs[k]?'checked':'')+'></div>';
+  const phone=root.querySelector('.sim-phone');
+  const inPanel=()=>page==='menu'||stack.includes('menu');
+  function testBanner(){
+    phone.querySelector('.af-preview')?.remove();
+    const f=screen.querySelector('form').elements;
+    const strip=document.createElement('div');
+    strip.className='af-strip af-preview';strip.setAttribute('role','status');
+    const entries=[['kmRate',235,0,'R$ '+amount(2.35)+'/km'],['hourly',5200,1,'R$ 52/h'],['minute',5200,1,'R$ '+amount(52/60)+'/min'],['rating',493,2,'★ '+amount(4.93)]];
+    for(const [key,value,i,label] of entries){
+      if(!prefs[key])continue;
+      const [lo,hi]=limits(metrics[i][2]),b=document.createElement('b');
+      b.className=value<lo?'bad':value>=hi?'good':'mid';b.textContent=label;strip.append(b);
+    }
+    if(!strip.childElementCount)strip.textContent=text('Mostrar na faixa');
+    strip.style.opacity=Math.max(.3,f.opacity.value/100);
+    phone.append(strip);setTimeout(()=>strip.remove(),f.duration.value*1000);
+  }
   function settings(){
-    return Object.keys(toggles).map(k=>{
+    return ['driver','obd','shared','single','dark','simple','newest','highlight','compact','insurance','fuel'].map(k=>{
+      if(k==='driver'||k==='dark')return section(k==='driver'?'Funções':'Aparência')+(k==='dark'?toggle(k):split(k));
       if(prefs.single&&['insurance','fuel'].includes(k))return '';
       if(k==='shared')return `<div class="af-split">${btn('drive',toggles[k])}<input type="checkbox" role="switch" aria-label="${L(toggles[k])}" data-setting="shared" ${car.shared?'checked':''}></div>`;
-      if(['driver','obd','single'].includes(k))return `<div class="af-split">${btn(k,toggles[k])}<input type="checkbox" role="switch" aria-label="${L(toggles[k])}" data-setting="${k}" ${prefs[k]?'checked':''}></div>`;
+      if(['obd','single'].includes(k))return split(k);
       return toggle(k);
-    }).join('')+btn('profile','Perfil e preferências')+btn('certificate','Gerar certificado')+btn('transfer','Importar / Exportar')+btn('about','Sobre');
+    }).join('')+section('Mais')+btn('profile','Perfil e preferências')+btn('certificate','Gerar certificado')+btn('transfer','Importar / Exportar')+btn('about','Sobre');
   }
   const labels={scan:'Digitalização Inteligente',review:'Digitalização Inteligente',saved:'Registro salvo na demonstração',drive:'Backup e compartilhamento',refuse:'Recusa automática de corridas',invites:'Encaminhar convite',menu:'Configurações',language:'Idioma',profile:'Perfil e preferências',alerts:'Alertas e prazos',
     add:'Adicionar veículo',oil:'Óleo que usa',km:'KM atual',insurance:'Seguro',fuel:'Abastecimento',
     choose:'Novo Registro',edit:'Editar',driver:'Motorista Profissional',ride:'Simulação de corrida',
     single:'Itens do Card Único',pressure:'Calibragem dos pneus',clip:'Adicionar anexo',obd:'OBDII',sensors:'Sensores OBDII',about:'Sobre o AutoFicha',
-    certificate:'Gerar certificado',transfer:'Importar / Exportar',records:'Registros',security:'Gravação de segurança'};
+    certificate:'Gerar certificado',transfer:'Importar / Exportar',records:'Registros',security:'Gravação silenciosa'};
   const metrics=[['low','high','Ganhos por km'],['hourLow','hourHigh','Ganhos por hora'],['ratingLow','ratingHigh','Nota do passageiro']];
   const samples=[
     {title:'Cupom de abastecimento',place:'Posto Horizonte',kind:'Gasolina aditivada',unit:'L',price:6.29,qty:40,file:'cupom.jpg'},
@@ -488,16 +556,17 @@
       }
       case 'records':return records();
       case 'fuel':return form(choice('fuelUnit','Unidade',['L','kWh','m³'])+field('kind','Combustível ou energia','','text','')+field('odo','Quilometragem',distance(car.km),'number')+field('qty','Quantidade','','number')+field('cost','Valor total (R$)','','number'),'Salvar abastecimento')+car.fills.slice().reverse().map(f=>`<div class="af-row">${fmt(f.qty)} ${f.unit} · R$ ${amount(f.cost)} · R$ ${amount(f.cost/f.qty)}/${f.unit}</div>`).join('');
-      case 'driver':return simulated()+toggle('driver')+btn('ride','Simulação de corrida')+toggle('preview','Recusa automática de corridas')+(prefs.preview?btn('refuse','Prévia de configuração'):'')+btn('security','Gravação de segurança')+
-        `<b>${L('Mostrar na faixa')}</b>`+toggle('kmRate','Valor por km')+toggle('hourly','Valor por hora')+toggle('minute','Valor por minuto')+toggle('rating','Nota do passageiro')+
-        form(metrics.map(([lo,hi,title])=>`<b>${L(title)}</b><div class="af-pair">${field(lo,'Amarelo',prefs[lo],'number')+field(hi,'Verde',prefs[hi],'number')}</div>`).join('')+field('duration','Duração da faixa (segundos)',prefs.duration,'number','required max="60"')+field('opacity','Opacidade (%)',prefs.opacity,'range','max="100"'));
-      case 'security':return simulated()+toggle('recording','Gravação de segurança')+form(choice('size','Tamanho do botão flutuante',['Pequeno','Médio','Grande'])+field('limit','Limite de gravações',prefs.limit||5,'number'));
+      case 'driver':return section('Ferramentas')+toggle('driver')+btn('ride','Simulação de corrida')+toggle('preview','Recusa automática de corridas')+(prefs.preview?btn('refuse','Prévia de configuração'):'')+btn('security','Gravação silenciosa')+
+        form(section('Análise das ofertas')+metrics.map(([, ,name])=>limitCard(name)).join('')+
+        section('Mostrar na faixa')+toggle('kmRate','Valor por km')+toggle('hourly','Valor por hora')+toggle('minute','Valor por minuto')+toggle('rating','Nota do passageiro')+
+        field('duration','Duração da faixa (segundos)',draft.duration,'range','min="2" max="20"')+field('opacity','Opacidade (%)',draft.opacity,'range','min="30" max="100"'));
+      case 'security':return simulated()+toggle('recording','Gravação silenciosa')+form(choice('size','Tamanho do botão flutuante',['Pequeno','Médio','Grande'])+field('limit','Limite de gravações',prefs.limit||5,'number'));
       case 'ride':return simulated()+form(field('fare','Valor da corrida (R$)',32.4,'number')+field('distance','Distância total (km)',12,'number')+field('minutes','Tempo total (min)',28,'number')+field('score','Nota do passageiro',4.86,'number','required max="5"'),'Calcular')+'<div id="sim-ride-result" aria-live="polite"></div>';
       case 'obd':return simulated()+toggle('obd')+btn('sensors','Sensores OBDII');
       case 'sensors':return simulated()+[['Motor','850 rpm'],['Temperatura','87 °C'],['Bateria','13,8 V']].map(([key,v])=>`<div class="af-row">${L(key)} <b>${v}</b></div>`).join('');
       case 'transfer':return simulated()+'<p>'+hint(0)+'</p>'+btn('export','Exportar')+btn('import','Importar','af-row',backup?'':'disabled')+'<p role="status"></p>';
       case 'certificate':return simulated()+`<h3>AutoFicha · ${esc(car.name)}</h3><p>${esc(prefs.name)} · ${mileage(car.km)} · ${esc(car.oil)}</p>`+car.records.map(r=>`<div class="af-row">${titleOf(r)} · ${date(r.date)}</div>`).join('');
-      case 'about':return `<h3>AutoFicha 2.53</h3><p>${L('Desenvolvedor')} · Hugo Alves</p><a href="privacy/${language}.html" target="_blank" rel="noopener">${L('Política de Privacidade')}</a>`+simulated();
+      case 'about':return `<h3>AutoFicha 2.58</h3><p>${L('Desenvolvedor')} · Hugo Alves</p><a href="privacy/${language}.html" target="_blank" rel="noopener">${L('Política de Privacidade')}</a>`+simulated();
     }
   }
 
@@ -509,20 +578,47 @@
     flag.textContent=({'pt-BR':'🇧🇷','pt-PT':'🇵🇹',es:'🇪🇸',en:'🇺🇸','zh-CN':'🇨🇳'})[language];
     flag.setAttribute('aria-label',text('Idioma'));
     menu.setAttribute('aria-label',text('Configurações'));
-    menu.setAttribute('aria-expanded',page==='menu');
+    const panel=inPanel();
+    phone.querySelector('.af-preview')?.remove();
+    menu.setAttribute('aria-expanded',panel);
+    screen.classList.toggle('af-panel',panel);
+    phone.querySelector('.af-underlay')?.remove();
+    if(panel){
+      const under=document.createElement('div');under.className='sim-screen af-underlay';
+      under.inert=true;under.innerHTML=home();screen.before(under);
+    }
     root.querySelector('[data-demo-title]').textContent=tr('DEMONSTRAÇÃO INTERATIVA');
     root.querySelector('.scan-link').textContent=text('Testar Digitalização Inteligente');
     const title=page==='edit'?types[type]:labels[page];
     screen.innerHTML=(page==='home'?'':`<div class="sim-view-head"><button class="sim-back" data-go="back" aria-label="${L('Voltar')}">‹</button><strong>${L(title)}</strong><span></span></div>`)+view();
+    if(panel){
+      const header=screen.querySelector('.sim-view-head');
+      if(page==='menu')header.querySelector('button').remove();
+      header.querySelector('span').outerHTML='<button data-go="home" aria-label="'+L('Fechar')+'">×</button>';
+      const back=screen.querySelector('.af-cancel');if(back)back.textContent=text('Voltar');
+      if(page==='driver'){
+        screen.querySelectorAll('.limits').forEach(bindLimit);
+        screen.querySelector('.af-actions').insertAdjacentHTML('afterbegin',btn('testBanner','Testar faixa','af-test'));
+        for(const slider of screen.querySelectorAll('input[type=range]')){
+          const value=document.createElement('output');slider.before(value);
+          slider.oninput=()=>{draft[slider.name]=+slider.value;value.value=slider.value+(slider.name==='duration'?' s':'%')};
+          slider.oninput();
+        }
+      }
+    }
     screen.scrollTop=0;
     const activeTab=screen.querySelector('[aria-pressed=true]');
     if(activeTab)activeTab.parentElement.scrollLeft=activeTab.offsetLeft;
     const info=root.querySelector('.af-info');
-    info.hidden=page!=='home';
+    info.hidden=page!=='home'&&!panel;
     info.innerHTML=`<div>${hint(2)}</div><div><strong>${hint(1)}</strong><a target="_blank" rel="noopener" href="privacy/${language}.html">${L('Política de Privacidade')}</a></div>`;
-    dock.innerHTML=page==='home'?btn('choose','+ Registro','af-add'):btn('home',hint(3),'af-home');
+    dock.innerHTML=page==='home'||panel?(fuelList?btn('fuel','Abastecer','af-add'):btn('choose','+ Registro','af-add')):btn('home',hint(3),'af-home');
   }
   function go(next){
+    if(next==='driver'){
+      draft={duration:prefs.duration,opacity:prefs.opacity};
+      for(const [lo,hi,name] of metrics){draft[name+0]=Math.round(prefs[lo]*100);draft[name+1]=Math.round(prefs[hi]*100);}
+    }
     if(next==='back') page=stack.pop()||'home';
     else if(next==='home'){stack=[];page='home';}
     else {stack.push(page);page=next;}
@@ -530,9 +626,14 @@
   }
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-go]');
+    if(inPanel()&&phone.contains(e.target)&&!screen.contains(e.target)&&b!==flag)return go('home');
     if(!b)return;
     const {go:action,index,id}=b.dataset;
     switch(action){
+      case 'listSwitch':{
+        const y=screen.scrollTop;fuelList=!fuelList;render();screen.scrollTop=y;return;
+      }
+      case 'testBanner':return testBanner();
       case 'scan':if(page==='scan')return;return go('scan');
       case 'sample':sample={...samples[+index],day:today(),odo:car.km||48500};return go('review');
       case 'expand':{
@@ -558,6 +659,11 @@
     }
   });
   root.addEventListener('input',e=>{
+    if(e.target.matches('.af-find input')){
+      const query=e.target.value.trim().toLocaleLowerCase();
+      for(const row of screen.querySelector('.af-entries').children)row.hidden=!row.textContent.toLocaleLowerCase().includes(query);
+      return;
+    }
     if(page!=='review'||!['price','qty'].includes(e.target.name))return;
     const fields=e.target.form.elements;
     fields.cost.value=(fields.qty.valueAsNumber*fields.price.valueAsNumber||0).toFixed(2);
@@ -568,8 +674,8 @@
     if(k==='shared'){car.shared=e.target.checked;if(page==='menu'&&car.shared)return go('drive');return render();}
     prefs[k]=e.target.checked;
     if(k==='preview'){const y=screen.scrollTop;render();screen.scrollTop=y;return;}
-    if(k==='dark')root.classList.toggle('af-dark',prefs.dark);
-    if(k==='single'&&page==='menu'){const y=screen.scrollTop;render();screen.scrollTop=y;}
+    if(page==='menu'){const y=screen.scrollTop;render();screen.scrollTop=y;return;}
+
   });
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&page!=='home')go('back')});
   root.addEventListener('submit',e=>{
@@ -591,7 +697,7 @@
       case 'alerts':Object.assign(car,data,{interval:kmValue(data.interval)});return go('back');
       case 'refuse':case 'profile':case 'security':Object.assign(prefs,data);return go('back');
       case 'edit':{
-        const r={...data,type,km:kmValue(data.km),interval:kmValue(data.interval)};
+        fuelList=false;const r={...data,type,km:kmValue(data.km),interval:kmValue(data.interval)};
         if(type===0&&r.oil)car.oil=r.oil;
         if(editing<0)car.records.push(r);else car.records[editing]=r;
         car.km=Math.max(car.km,r.km);break;
@@ -599,10 +705,11 @@
       case 'review':
         if(!data.qty||!data.price||!data.cost||!data.kind||!data.place||Math.abs(data.price*data.qty-data.cost)>.0051)
           return error('Confira o total, o preço e a quantidade.');
-        car.fills.push({...data,km:kmValue(data.odo),unit:sample.unit,file:sample.file});
+        fuelList=true;car.fills.push({...data,km:kmValue(data.odo),unit:sample.unit,file:sample.file});
         prefs.fuel=true;prefs.fuelUnit=sample.unit;stack=['home'];page='saved';return render();
       case 'fuel':if(!data.qty||!data.cost)return error();prefs.fuelUnit=data.fuelUnit;car.fills.push({...data,unit:data.fuelUnit,date:today(),km:kmValue(data.odo)});break;
       case 'driver':
+        for(const [lo,hi,name] of metrics){const [l,h]=limits(name);data[lo]=l/100;data[hi]=h/100;}
         if(metrics.some(([lo,hi])=>data[lo]>=data[hi])||data.ratingHigh>5||data.duration<1)return error('Revise os limites.');
         Object.assign(prefs,data);return go('back');
       case 'ride':{

@@ -171,3 +171,45 @@ body{background:#0b141a;color:#e4f1eb}.site-header{background:#102d2a;box-shadow
 .recording-guide li::marker{color:#197252;font-weight:700}
 .recording-guide video{display:block;width:100%;height:auto;min-width:0;aspect-ratio:8/5;border-radius:18px;background:#102e28;box-shadow:0 14px 35px #102e2826}
 @media(max-width:850px){.recording-guide{grid-template-columns:minmax(0,1fr);padding-block:12px 42px;gap:16px}.recording-guide>div{display:contents}.recording-guide h2{margin:0}.recording-guide video{grid-row:3}.recording-guide ol{grid-row:4;font-size:15px}}
+
+/* Painel da demonstração interativa */
+#simulator .sim-phone{position:relative}
+#simulator .af-panel{position:absolute;z-index:5;right:6px;top:59px;width:84%;max-height:calc(100% - 78px);border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 10px 28px #0006;overflow:auto;padding:0 9px 6px;overscroll-behavior:contain;animation:af-enter .14s ease-out}
+@keyframes af-enter{from{transform:translateX(10px);opacity:.6}}
+@media(prefers-reduced-motion:reduce){#simulator .af-panel{animation:none}}
+#simulator .af-panel .sim-view-head{position:sticky;top:0;background:var(--card);z-index:3;min-height:39px;margin:0;border-bottom:1px solid var(--line);gap:4px}
+.af-panel .sim-view-head strong{flex:1;text-align:left}
+.af-panel .sim-view-head button{border:none;background:none;color:var(--accent);font-size:22px;padding:0;width:28px;cursor:pointer}
+.af-panel .af-row,.af-panel .af-split{min-height:30px;padding:2px 0;font-size:12px;line-height:1.2;text-decoration:none}
+.af-panel .af-split{padding:0}
+.af-panel button.af-row:after{content:'›';font-size:18px;color:var(--accent);margin-left:auto}
+.af-panel h3{font:700 10px/14px system-ui;letter-spacing:.7px;text-transform:uppercase;margin:7px 0 1px;color:var(--accent)}
+#simulator .af-panel .sim-field{margin:4px 0}
+.af-panel .af-actions{position:sticky;bottom:-6px;background:var(--card);z-index:2;margin:0;padding:6px 0;gap:4px}
+#simulator .af-panel .af-actions button{padding:6px;font-size:11px;min-width:0;width:auto;flex:0 1 auto;margin:0}
+#simulator .af-panel .af-actions .af-test{background:#ffca66;color:#302005;margin-right:auto;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+#simulator .af-preview{position:absolute;top:42%;left:3%;width:94%;z-index:8;font-size:12px;pointer-events:none;box-shadow:0 5px 15px #0006}
+.af-panel textarea{background:#090d0b;color:white;border-radius:8px;padding:6px;width:100%}
+@media(pointer:coarse){.af-panel .af-row,.af-panel .af-split{min-height:32px}}
+#simulator .af-panel .limits{background:var(--surface);border-radius:13px;padding:10px 12px 3px;margin:8px 0}
+#simulator .af-panel .limits label{display:flex;align-items:center;justify-content:space-between;padding:2px 0;font-size:12px;font-weight:600;color:#ff9187}
+#simulator .af-panel .limits label+label{color:#66dda6}
+#simulator:not(.af-dark) .limits label{color:#af332c}#simulator:not(.af-dark) .limits label+label{color:#126f49}
+#simulator .af-panel .limits input{width:69px;margin:0;padding:4px;text-align:right;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font:14px system-ui}
+.af-panel .limits b{display:block;margin-bottom:4px}.af-panel .rail{height:38px;margin:0 10px;position:relative;touch-action:none;cursor:ew-resize}
+.af-panel .rail:before{content:"";position:absolute;top:15px;height:8px;inset-inline:0;border-radius:9px;background:linear-gradient(to right,#e25b4e var(--lo),#e1ad38 var(--lo) var(--hi),#26a96a var(--hi))}
+.af-panel .rail i{position:absolute;top:9px;left:var(--lo);width:20px;height:20px;border-radius:50%;border:3px solid white;background:#d94e45;transform:translateX(-50%);box-shadow:0 1px 4px #0005;pointer-events:none}
+.af-panel .rail i+i{left:var(--hi);background:#15975a}.af-panel .rail i.drag{z-index:1;transform:translateX(-50%) scale(1.2)}
+#simulator .af-panel .limits b{margin:0}
+#simulator .af-panel .limits label{padding:0;min-height:24px}
+#simulator .af-panel .limits input{margin:0;padding:2px 4px}
+#simulator .af-panel .rail{height:30px}
+#simulator .af-panel .rail:before{top:11px}
+#simulator .af-panel .rail i{top:5px}
+
+.af-find{display:flex;gap:6px;align-items:center;margin:8px 0}
+.af-find button{border:0;background:none;padding:5px 0;color:var(--ink);font-size:12px;font-weight:bold;cursor:pointer}
+.af-find input{padding:6px;min-width:0;flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+.af-entries [hidden]{display:none!important}
+.af-panel .af-actions .af-add{max-width:40%}
+.af-preview{color:white}
